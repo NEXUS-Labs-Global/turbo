@@ -914,8 +914,7 @@
         if (typeof doc.channel.category !== "string" || !ALLOWED_CATEGORIES.has(doc.channel.category)) {
           errors.push(STRINGS.errChannelCategory);
         }
-        const logoUrl = doc.channel.logo && typeof doc.channel.logo === "object" ? doc.channel.logo.url : doc.channel.logo;
-        if (doc.channel.logo !== undefined && !isValidHttpsUrl(logoUrl)) {
+        if (doc.channel.logo !== undefined && !isValidHttpsUrl(doc.channel.logo)) {
           errors.push(STRINGS.errChannelLogo);
         }
       }
@@ -1505,10 +1504,10 @@
         const reader = new FileReader();
         reader.onerror = () => reject(new Error(STRINGS.profileLogoFileRead));
         reader.onload = () => {
-          const objectUrl = URL.createObjectURL(file);
+          // The CSP allows only data: images, so preview from the data URL, not a blob: URL.
+          const objectUrl = reader.result;
           const img = new Image();
           img.onload = () => {
-            URL.revokeObjectURL(objectUrl);
             const sizesToTry = [256, 192];
             for (const maxSide of sizesToTry) {
               const candidates = [];
@@ -1529,12 +1528,11 @@
             reject(new Error(STRINGS.profileLogoTooLarge));
           };
           img.onerror = () => {
-            URL.revokeObjectURL(objectUrl);
             reject(new Error(STRINGS.profileLogoDecodeError));
           };
           img.src = objectUrl;
         };
-        reader.readAsArrayBuffer(file);
+        reader.readAsDataURL(file);
       });
     }
 
