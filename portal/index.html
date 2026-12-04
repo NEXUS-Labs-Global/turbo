@@ -1,41 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="no-referrer">
-  <!--
-    Strict Content-Security-Policy for standalone single-file HTML execution.
-    For multi-file deployment (splitting <style> into style.css and <script> into app.js),
-    replace 'unsafe-inline' with 'self' (or SHA-256 hashes—see README.md).
-  -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://jhjtkwtpvdeoufqwzylf.supabase.co; img-src data:; base-uri 'none'; form-action 'none';"
+  />
   <title>TURBO Provider Panel</title>
   <style>
-    /* ==========================================================================
-       DESIGN TOKENS & ACCESSIBLE DARK THEME
-       Pure black canvas (#000000), elevated surfaces, white text, single purple accent (#8b5cf6).
-       Base font size 18px with scalable rem units and high WCAG AA/AAA contrast.
-       ========================================================================== */
     :root {
-      --bg-canvas: #000000;
-      --bg-surface: #0d0d10;
-      --bg-elevated: #16161b;
-      --bg-input: #09090b;
-      --border-subtle: #2a2a35;
-      --border-strong: #454556;
-      --text-primary: #ffffff;
-      --text-secondary: #c2c2ce;
-      --text-muted: #9898a6;
+      --bg: #000000;
+      --surface: #0d0d10;
+      --surface-elevated: #141419;
+      --text: #ffffff;
+      --muted: #b8b8c2;
+      --border: #2c2c38;
       --accent: #8b5cf6;
       --accent-hover: #7c3aed;
-      --accent-text: #ffffff;
-      --focus-ring: #c4b5fd;
-      --radius-sm: 0.375rem;
-      --radius-md: 0.625rem;
-      --radius-lg: 0.875rem;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --danger: #f87171;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius: 8px;
+      --font-size-base: 18px;
     }
 
     *, *::before, *::after {
@@ -43,2085 +32,2050 @@
     }
 
     html {
-      font-size: 18px;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.55;
-      -webkit-text-size-adjust: 100%;
+      font-size: var(--font-size-base);
+      background-color: var(--bg);
+      color: var(--text);
     }
 
     body {
       margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      display: flex;
-      flex-direction: column;
     }
 
-    /* Respect reduced motion preferences */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+    a {
+      color: var(--accent);
     }
 
-    /* High-visibility keyboard focus indicator */
     :focus-visible {
-      outline: 3px solid var(--focus-ring);
+      outline: 3px solid var(--accent);
       outline-offset: 2px;
     }
 
-    /* Skip link for keyboard accessibility */
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0.5rem;
-      background: var(--accent);
-      color: var(--accent-text);
-      padding: 0.6rem 1rem;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      text-decoration: none;
-      z-index: 100;
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
     }
 
-    .skip-link:focus {
-      left: 0.75rem;
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .badge-accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #ddd6fe;
+    }
+
+    .header-actions,
+    .session-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-logo-img,
+    .header-logo-fallback {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      flex: 0 0 40px;
+    }
+
+    .header-logo-img {
+      object-fit: cover;
+      background: var(--surface-elevated);
+    }
+
+    .header-logo-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .provider-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      min-height: 44px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: var(--surface-elevated);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    button.danger {
+      background: transparent;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    button.danger:hover:not(:disabled) {
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card h2,
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.6rem 0.75rem;
+      color: var(--text);
+    }
+
+    input[type="file"] {
+      padding: 0.45rem;
+    }
+
+    textarea {
+      min-height: 260px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .live-region {
+      min-height: 1.5rem;
+      margin: 0.75rem 0 1rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+
+    .live-region:empty {
+      display: none;
+    }
+
+    .live-error {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .live-info {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ede9fe;
+    }
+
+    .live-ok {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: var(--ok);
+      color: #a7f3d0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .listings-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 0.7rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .status-pending {
+      color: var(--warn);
+      border-color: var(--warn);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .status-approved {
+      color: var(--ok);
+      border-color: var(--ok);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .status-rejected {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.12);
+    }
+
+    .status-withdrawn {
+      color: var(--muted);
+      border-color: var(--border);
+      background: var(--surface-elevated);
+    }
+
+    .review-note {
+      margin-top: 0.35rem;
+      font-size: 0.875rem;
+      color: #fca5a5;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .row-actions button {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.875rem;
+    }
+
+    .confirm-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--danger);
+      border-radius: var(--radius);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .profile-current {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .profile-avatar-img,
+    .profile-avatar-fallback {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      flex: 0 0 96px;
+    }
+
+    .profile-avatar-img {
+      object-fit: cover;
+      background: var(--surface-elevated);
+    }
+
+    .profile-avatar-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .profile-preview-wrap {
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .profile-preview-wrap[hidden] {
+      display: none;
+    }
+
+    .changes-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .change-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      background: var(--surface-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .change-item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .change-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: var(--bg);
+      flex: 0 0 56px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* Layout Containers */
-    .container {
-      width: 100%;
-      max-width: 56rem;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Header */
-    .site-header {
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface);
-      padding: 1rem 0;
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--accent);
-      color: var(--accent-text);
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      padding: 0.25rem 0.55rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-
-    .provider-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .provider-identity {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-    }
-
-    .provider-name {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .provider-slug {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      padding: 0.15rem 0.45rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .kind-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.18rem 0.5rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--accent);
-      color: var(--text-primary);
-      background-color: rgba(139, 92, 246, 0.16);
-    }
-
-    /* Main Content */
-    main {
-      flex: 1;
-      padding: 2rem 0 3.5rem;
-    }
-
-    /* Panels / Cards */
-    .card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-    }
-
-    .login-wrapper {
-      max-width: 28rem;
-      margin: 2rem auto 0;
-    }
-
-    h1, h2, h3 {
-      margin-top: 0;
-      line-height: 1.25;
-      color: var(--text-primary);
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-top: 0;
-      margin-bottom: 1.5rem;
-    }
-
-    /* Forms */
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 0.4rem;
-      color: var(--text-primary);
-    }
-
-    .field-hint {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 0.3rem;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    textarea {
-      width: 100%;
-      background-color: var(--bg-input);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 0.65rem 0.85rem;
-      font-size: 1rem;
-      font-family: var(--font-sans);
-      transition: border-color 0.15s ease;
-    }
-
-    input[type="text"]:focus,
-    input[type="password"]:focus,
-    textarea:focus {
-      border-color: var(--accent);
-    }
-
-    input[readonly] {
-      background-color: var(--bg-elevated);
-      color: var(--text-secondary);
-      border-style: dashed;
-      cursor: not-allowed;
-    }
-
-    textarea.code-editor {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      min-height: 18rem;
-      resize: vertical;
-      tab-size: 2;
-    }
-
-    .file-upload-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-    }
-
-    input[type="file"] {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      max-width: 100%;
-    }
-
-    input[type="file"]::file-selector-button {
-      background-color: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.4rem 0.75rem;
-      margin-right: 0.75rem;
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    input[type="file"]::file-selector-button:hover {
-      border-color: var(--accent);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.2;
-      padding: 0.65rem 1.15rem;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--accent);
-      background-color: #1f1f27;
-    }
-
-    .btn-danger-outline {
-      background-color: transparent;
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-danger-outline:hover:not(:disabled) {
-      border-color: var(--accent);
-      background-color: rgba(139, 92, 246, 0.14);
-    }
-
-    .btn-sm {
-      font-size: 0.85rem;
-      padding: 0.45rem 0.85rem;
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    .button-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    /* Banners & Status Alerts */
-    .banner {
-      border-radius: var(--radius-md);
-      padding: 0.9rem 1.1rem;
-      margin-bottom: 1.25rem;
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-elevated);
-      font-size: 0.92rem;
-    }
-
-    .banner-error {
-      border-left: 4px solid var(--accent);
-      background-color: #171224;
-    }
-
-    .banner-success {
-      border-left: 4px solid var(--accent);
-      background-color: #13111c;
-    }
-
-    .banner-title {
-      font-weight: 700;
-      display: block;
-      margin-bottom: 0.2rem;
-      color: var(--text-primary);
-    }
-
-    .banner-body {
-      margin: 0;
-      color: var(--text-secondary);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    /* Dashboard Toolbar & Listings */
-    .dashboard-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .listings-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .listing-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.25rem 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .listing-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .listing-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0 0 0.25rem 0;
-    }
-
-    .listing-key {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    /* Status Badges (monochrome + single purple accent distinction) */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .status-badge::before {
-      content: "";
-      width: 0.45rem;
-      height: 0.45rem;
-      border-radius: 50%;
-      background-color: var(--text-secondary);
-    }
-
-    .status-approved {
-      border-color: var(--accent);
-      background-color: rgba(139, 92, 246, 0.2);
-    }
-
-    .status-approved::before {
-      background-color: var(--accent);
-    }
-
-    .status-pending {
-      border-color: var(--text-primary);
-    }
-
-    .status-pending::before {
-      background-color: var(--text-primary);
-    }
-
-    .status-rejected {
-      border-style: dashed;
-      border-color: var(--accent);
-    }
-
-    .status-rejected::before {
-      background-color: transparent;
-      border: 1.5px solid var(--accent);
-    }
-
-    .status-withdrawn {
-      opacity: 0.72;
-    }
-
-    .review-note-box {
-      background-color: var(--bg-elevated);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.9rem;
-      font-size: 0.9rem;
-    }
-
-    .review-note-label {
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .review-note-text {
-      margin: 0;
-      color: var(--text-primary);
-      white-space: pre-wrap;
-    }
-
-    .listing-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .listing-updated {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* Inline Withdraw Confirmation Panel */
-    .withdraw-confirm-panel {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .withdraw-confirm-text {
-      margin: 0;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1.5rem;
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--text-secondary);
-    }
-
-    .empty-state p {
-      margin: 0 0 1.25rem 0;
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 1.25rem 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-    @media (max-width: 600px) {
-      html {
-        font-size: 17px;
-      }
-      .card {
-        padding: 1.15rem;
-      }
-      .listing-card {
-        padding: 1rem;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
       }
     }
-  .brand-logo{display:block;height:28px;width:auto;image-rendering:auto}
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
-
-  <!-- Persistent Application Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAABNBAMAAAB6Ri+6AAABjGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kj1Lw1AUht9+iCAVBx0cHILoZktaoaiIQ6sUF4eq0OqUpElbaNKQpkh3wcWh4KCbH4t/QHR18AcIgiCIP8BJFF20xPcmQotoz+Xc+5z3nnM4lwQI74MWlQHTcp18LiMVilvS4DNCXL4pWsNGX/u4D3Lv4v3z/rShkt7QeH7RlzTbcYHQIvlix7UFv5DHtIpSAsJR8ozDAcmy0MsBLwtWAy4IdjbyWXKNLJV7WO1hs9bUfmYQ08d0a3Od5yR9Ag3kkUMGElaxgizSSGKeexpxpJBghH/qj/z6NdRZq3G30YKDKsqowMUC1SyXzD5J9pEZ22hCRY05GqMSa0wojCw/0uniRmF1lXcWqyTOppN0dha6yJHYo+V3qzDLpWv+rUGOk02+KSG+7e9v1jBmU8ErYhlg4Mnz3qaBwQOg0/a8z1PP65wBkUfg2urW10+AuXfq7a6mHgJXe8D4Q1ebOgZGdoHLG1txFF+K0MOGAbyeA8NFYPSWv8H2N7zpbFW2Ql73AAAAMFBMVEXw8O7t7e329varq6ne392trqx6enrzv7/Y2L+84ry/4uIfHx+/v//z8/ABAQH+/v6AEK9gAAAAEHRSTlPonF4QLUcPDB4NGAgE/gAEkZXEqQAABZtJREFUeNrtW09vG0UU/80mUVLFo+wWEKc2iTbNjWYqmRuGRFXPNJX4AJy4Ij4BoB5RPwESORchwjkXSxzaQw9TEKfEyMANRdkl4zSpkmY4ON4/9nr8dnfWdhDv4tn17My+ee/93p+ZZS2MpHttgB0vJ+582Ay7DQYv2fOuuwu4y03zeOq2GwLAUnvExOt/LfSaxkG32iFm01NwxaNm76ZgAKCTHH+1udtrphZiu8cgjeI5Mkn8mrqSxv5O6oqDx80eyatZle8r+L6v/NQzvg/hC+ULhbzE7fQXAPokYh6ldSWAtDa2uqy2MFlycF1I2mJE2XojhZfMJb36G+659iUyTKFFflY2AhomzJx3OzLPY6Z5GPM8p2qRZ63Ip55H6SjeeN2OOggC0zw6CILZCWg7f/L7+qGmLNFL8cs783DvS+CFod+anwe1bBJVHbnExTxQe2HudjAx1JJ0Nax1fZVvhA8BMd0SyQwfMgUnr48f+c84xMoZEXbcqFDChxBAnzV0iM/PVmy4nD6MzAzaanpcjJiprsPYIk2S24qaF+al8ZM2XpaRERmRiGYQWzu9MEIdmaTjxILYEMkX7Cxicyl5HehoxPOqJRK/iHzk9iQyQkW8Ico6LaqlqeYS9nq6ELLARAVRq/m/HyEgXerf82oZ2azS96T+fX2NPXva2KkO0Uc2Lifu3x54aqVd8lXXaeidg2aP4naqYHa3SnsWdIl0FomMJPD7MpUHx3/ocIJ6RvYjQdRMFyx0la9fgWo5VQHTOMsZ4/DsLFJR59DY0S1r7MPEu2qHkeVIdTvmknVQcqJhjMhtO4w8q0dB7Tcm1NIR3LPzqVSt51Rwyqr43FkBb04JI92sqSFHboYM446IvgbUsugQueyL4onKwzxabXVy8CuIyYwOgvKMXDMqplrt8bwcY3TVKmbsK2PhRLAczqWSKoqtUOVOHbxZuvgQ70Bn6V1YKqCQp6cLhG77wMn4HGJ+Pk6+AL6nLbRyxsdIAYB5SvZz/IScWA0NGvMdYshF3mCuliiZ1lJ4OTclQWNWvPIs1IMqFJdMj8NkEDCvy0qkKka4PM1SochhPPxjx24Yb0StwrSmgdk/MyArktJ3x4V02ikXDeWmxtHR0d8LVSDIUFDtD1HsHOHwXPqpDADAmfWgkVthRG8G+TTngphQjD36bVoy4kk7xKuqiv2i2TgYUY04jPk4b7XkYn56GEkWxx8/hg4BZ5/68I3pkIiY0wBbjA1jr/vz6owKwTNEz17xRo/8oNVqHYgBGBc3bC9Z1aj12ycPfppr24fxEqqVqkuRQ+PFvRCLK4S4IXKTD73PbTIyGDQm+Yg3zxkpMyZkkRGaFYy1ihn71zejpvko1dV69PMxuD+ioxoxLo3Ras3LRMOC+QinHlceMsygatX2qIvYmpwfCd/9DMDlk8JmvllKtSzmI08BoHNuUi0zzkxLrMVcADOHhbOd90r5kaY9RnQQBOE/xZ/fKcWInRBlWNpmXbVypboC46cOAKF8IWzaCHUhC23LGkBriQD3ZEace/2lsz6qA2iYGM6/93b2JS6/1Wjer5tPOq65dIeoay3gI8NSi9UmgNAwDM+ro4K1AQ2EP6D/pGO63y2ZI9Ya9e2KfORFGWzicOZqGYk8f4DajwBG7fYwL4dq6QBmVjIPr5SrvIr2Qi+gdEdN7ZS0azr86vxP53mJfH5EYZyUazFTqqUEANmAgmxkF7GHf8bBV9Mj8Z95mm/WtZ60pfiQEC1fciGhuJBCtQAlwCWU4K+TqaXyuVQCAJc+uAJXHBIQ0ucAwOITdK5OPrftDgSN7oYpjtyWVzaS+ho1usuOLxKdT28uED5xffUW8RPXPtTq1BMXjd1B2327bpj1VizlRLdGLJH3dZRYYmZfAyf1UXp/oDMHHdAGN8S/rmWqo7/LPnoAAAAASUVORK5CYII=" width="200" height="38" alt="TURBO">
-        <span class="brand-title" id="app-title">Provider Panel</span>
-      </div>
-
-      <div id="header-session-controls" class="provider-meta hidden">
-        <div class="provider-identity">
-          <span id="provider-display-name" class="provider-name"></span>
-          <span id="provider-slug-badge" class="provider-slug"></span>
-          <span id="provider-kind-badge" class="kind-badge"></span>
+  <div class="container">
+    <header class="topbar" role="banner">
+      <div class="header-brand-group">
+        <img id="headerLogoImg" class="header-logo-img hidden" alt="" />
+        <div id="headerLogoFallback" class="header-logo-fallback hidden" aria-hidden="true"></div>
+        <div class="brand">
+          <h1 class="brand-title" id="appTitle"></h1>
+          <span class="badge badge-accent" id="panelBadge"></span>
         </div>
-        <button type="button" id="sign-out-btn" class="btn btn-secondary btn-sm">Sign Out</button>
       </div>
-    </div>
-  </header>
+      <div id="sessionBar" class="session-bar hidden">
+        <span id="providerBadge" class="provider-meta"></span>
+        <button type="button" id="headerProfileBtn" class="secondary"></button>
+        <button type="button" id="headerListingsBtn" class="secondary hidden"></button>
+        <button type="button" id="logoutBtn" class="secondary"></button>
+      </div>
+    </header>
 
-  <main id="main-content" class="container" tabindex="-1">
-    <!-- Accessible Live Region for Global Announcements & Errors -->
-    <div id="global-banner" class="banner hidden" role="status" aria-live="polite">
-      <span id="global-banner-title" class="banner-title"></span>
-      <p id="global-banner-body" class="banner-body"></p>
-    </div>
+    <div id="globalStatus" class="live-region" role="status" aria-live="polite"></div>
 
-    <!-- VIEW 1: LOGIN SCREEN -->
-    <section id="view-login" class="login-wrapper" aria-labelledby="login-heading">
-      <div class="card">
-        <h1 id="login-heading">Provider Sign In</h1>
-        <p id="login-subtitle" class="subtitle">Enter your assigned Provider ID and access key to manage your channel listings.</p>
-
-        <div id="login-error-banner" class="banner banner-error hidden" role="alert" aria-live="assertive">
-          <span id="login-error-title" class="banner-title"></span>
-          <p id="login-error-body" class="banner-body"></p>
-        </div>
-
-        <form id="login-form" novalidate>
-          <div class="form-group">
-            <label for="provider-id-input" id="label-provider-id">Provider ID</label>
+    <main id="mainContent" role="main">
+      <!-- Login View -->
+      <section id="loginSection" class="card" aria-labelledby="loginHeading">
+        <h2 id="loginHeading"></h2>
+        <p id="loginSubtitle" class="hint"></p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="providerIdInput" id="providerIdLabel"></label>
             <input
-              type="text"
-              id="provider-id-input"
+              id="providerIdInput"
               name="providerId"
+              type="text"
               autocomplete="username"
-              autocapitalize="none"
-              spellcheck="false"
               required
-            >
-            <span id="hint-provider-id" class="field-hint">Your lowercase provider slug (for example: acme-tv).</span>
+            />
           </div>
-
-          <div class="form-group">
-            <label for="access-key-input" id="label-access-key">Access Key</label>
+          <div class="field">
+            <label for="accessKeyInput" id="accessKeyLabel"></label>
             <input
-              type="password"
-              id="access-key-input"
+              id="accessKeyInput"
               name="accessKey"
+              type="password"
               autocomplete="current-password"
               required
-            >
+            />
           </div>
-
-          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In</button>
+          <button type="submit" id="loginSubmitBtn"></button>
         </form>
-      </div>
-    </section>
+        <div id="loginFeedback" class="live-region" role="alert" aria-live="assertive"></div>
+      </section>
 
-    <!-- VIEW 2: LISTINGS DASHBOARD -->
-    <section id="view-dashboard" class="hidden" aria-labelledby="dashboard-heading">
-      <div class="dashboard-toolbar">
-        <div>
-          <h1 id="dashboard-heading">Channel Listings</h1>
-          <p id="dashboard-subtitle" class="subtitle" style="margin-bottom: 0;">Submit, update, or withdraw your .turbotv channel definitions.</p>
-        </div>
-        <div class="button-group">
-          <button type="button" id="refresh-listings-btn" class="btn btn-secondary">Refresh</button>
-          <button type="button" id="new-listing-btn" class="btn btn-primary">+ Submit New Channel</button>
-        </div>
-      </div>
-
-      <div id="listings-loading" class="empty-state hidden" role="status" aria-live="polite">
-        <p id="listings-loading-text">Loading your channel listings...</p>
-      </div>
-
-      <div id="listings-empty" class="empty-state hidden">
-        <p id="listings-empty-text">You have not submitted any channel listings yet.</p>
-        <button type="button" id="empty-new-listing-btn" class="btn btn-primary">+ Submit New Channel</button>
-      </div>
-
-      <ul id="listings-list" class="listings-list" aria-label="Your channel listings"></ul>
-    </section>
-
-    <!-- VIEW 3: CREATE / EDIT LISTING FORM -->
-    <section id="view-editor" class="hidden" aria-labelledby="editor-heading">
-      <div class="dashboard-toolbar">
-        <div>
-          <h1 id="editor-heading">Submit New Channel</h1>
-          <p id="editor-subtitle" class="subtitle" style="margin-bottom: 0;">Provide a valid .turbotv JSON manifest (maximum 64 KiB).</p>
-        </div>
-        <button type="button" id="editor-back-btn" class="btn btn-secondary">Back to Listings</button>
-      </div>
-
-      <div class="card">
-        <div id="editor-error-banner" class="banner banner-error hidden" role="alert" aria-live="assertive">
-          <span id="editor-error-title" class="banner-title"></span>
-          <p id="editor-error-body" class="banner-body"></p>
-        </div>
-
-        <form id="editor-form" novalidate>
-          <!-- Read-only Channel Key shown during Edit mode -->
-          <div id="readonly-key-group" class="form-group hidden">
-            <label for="readonly-channel-key" id="label-readonly-key">Channel Key (locked on edit)</label>
-            <input type="text" id="readonly-channel-key" readonly>
-            <span id="hint-readonly-key" class="field-hint">The channel key cannot be changed once submitted. Keep provider.id and id unchanged.</span>
-          </div>
-
-          <!-- File Picker & Example Template Loader -->
-          <div class="form-group">
-            <label for="turbotv-file-input" id="label-file-picker">Load .turbotv file (max 64 KiB)</label>
-            <div class="file-upload-row">
-              <input type="file" id="turbotv-file-input" accept=".turbotv,.json,application/json">
-              <button type="button" id="load-template-btn" class="btn btn-secondary btn-sm">Load Example Template</button>
+      <!-- Listings View -->
+      <section id="dashboardSection" class="hidden" aria-labelledby="dashboardHeading">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 id="dashboardHeading"></h2>
+              <p id="dashboardSubtitle" class="hint"></p>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="openProfileFromDashBtn" class="secondary"></button>
+              <button type="button" id="refreshBtn" class="secondary"></button>
+              <button type="button" id="newListingBtn"></button>
             </div>
           </div>
 
-          <!-- JSON Manifest Textarea -->
-          <div class="form-group">
-            <label for="turbotv-json-input" id="label-json-textarea">Channel Manifest (.turbotv JSON)</label>
-            <textarea
-              id="turbotv-json-input"
-              class="code-editor"
-              spellcheck="false"
-              autocapitalize="none"
-              required
-            ></textarea>
-            <span id="hint-json-textarea" class="field-hint">
-              Requires version 0, id, name, description (&le;300 chars), 2-letter country, categories, languages, https:// URLs, non-empty license.regions, HLS source, and provider.id matching your Provider ID.
-            </span>
+          <div id="dashboardFeedback" class="live-region" role="status" aria-live="polite"></div>
+
+          <div id="withdrawConfirmBox" class="confirm-box hidden" role="region" aria-labelledby="withdrawConfirmTitle">
+            <h3 id="withdrawConfirmTitle"></h3>
+            <p id="withdrawConfirmText"></p>
+            <div class="row-actions">
+              <button type="button" id="confirmWithdrawBtn" class="danger"></button>
+              <button type="button" id="cancelWithdrawBtn" class="secondary"></button>
+            </div>
           </div>
 
-          <div class="button-group">
-            <button type="submit" id="editor-submit-btn" class="btn btn-primary">Submit for Review</button>
-            <button type="button" id="editor-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <div class="listings-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" id="colChannelName"></th>
+                  <th scope="col" id="colChannelKey"></th>
+                  <th scope="col" id="colStatus"></th>
+                  <th scope="col" id="colUpdated"></th>
+                  <th scope="col" id="colActions"></th>
+                </tr>
+              </thead>
+              <tbody id="listingsBody"></tbody>
+            </table>
           </div>
-        </form>
-      </div>
-    </section>
-  </main>
+          <p id="emptyListingsMsg" class="hint hidden"></p>
+        </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <span id="footer-text">TURBO Provider Panel &middot; Static Client &middot; No tracking or persistent storage</span>
-    </div>
-  </footer>
+        <!-- Create / Edit Editor -->
+        <section id="editorCard" class="card hidden" aria-labelledby="editorHeading">
+          <div class="toolbar">
+            <h2 id="editorHeading"></h2>
+            <button type="button" id="closeEditorBtn" class="secondary"></button>
+          </div>
+
+          <form id="listingForm" novalidate>
+            <div class="field">
+              <label for="turbotvFileInput" id="fileInputLabel"></label>
+              <input
+                id="turbotvFileInput"
+                type="file"
+                accept=".turbotv,application/json,text/plain"
+              />
+              <p id="fileInputHint" class="hint"></p>
+            </div>
+
+            <div class="field">
+              <label for="manifestTextarea" id="textareaLabel"></label>
+              <textarea id="manifestTextarea" spellcheck="false"></textarea>
+            </div>
+
+            <div id="editorFeedback" class="live-region" role="alert" aria-live="assertive"></div>
+
+            <div class="row-actions">
+              <button type="button" id="validateOnlyBtn" class="secondary"></button>
+              <button type="submit" id="saveListingBtn"></button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <!-- Profile View -->
+      <section id="profileSection" class="hidden" aria-labelledby="profileHeading">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 id="profileHeading"></h2>
+              <p id="profileSubtitle" class="hint"></p>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="backToListingsBtn" class="secondary"></button>
+              <button type="button" id="refreshProfileBtn" class="secondary"></button>
+            </div>
+          </div>
+
+          <div id="profileFeedback" class="live-region" role="status" aria-live="polite"></div>
+
+          <div class="profile-current">
+            <img id="currentProfileLogoImg" class="profile-avatar-img hidden" alt="" />
+            <div id="currentProfileLogoFallback" class="profile-avatar-fallback" aria-hidden="true"></div>
+            <div>
+              <h3 id="currentProfileName"></h3>
+              <p id="currentProfileMeta" class="hint"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="editProfileHeading"></h3>
+          <p id="editProfileHint" class="hint"></p>
+
+          <form id="profileEditForm" novalidate>
+            <div class="field">
+              <label for="profileDisplayNameInput" id="profileDisplayNameLabel"></label>
+              <input
+                id="profileDisplayNameInput"
+                name="displayName"
+                type="text"
+                maxlength="200"
+              />
+              <p id="profileDisplayNameHint" class="hint"></p>
+            </div>
+
+            <div class="field">
+              <label for="profileLogoInput" id="profileLogoLabel"></label>
+              <input
+                id="profileLogoInput"
+                name="logoFile"
+                type="file"
+                accept="image/png,image/webp,image/jpeg"
+              />
+              <p id="profileLogoHint" class="hint"></p>
+
+              <div id="profileLogoPreviewWrap" class="profile-preview-wrap" hidden>
+                <img id="profileLogoPreviewImg" class="profile-avatar-img" alt="" />
+                <div>
+                  <strong id="profileLogoPreviewTitle"></strong>
+                  <p id="profileLogoPreviewMeta" class="hint"></p>
+                  <button type="button" id="clearProfileLogoBtn" class="secondary"></button>
+                </div>
+              </div>
+            </div>
+
+            <div id="profileFormFeedback" class="live-region" role="alert" aria-live="assertive"></div>
+
+            <button type="submit" id="submitProfileChangeBtn"></button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 id="pendingChangesHeading"></h3>
+          <p id="pendingChangesSubtitle" class="hint"></p>
+          <ul id="profileChangesList" class="changes-list"></ul>
+          <p id="noProfileChangesMsg" class="hint hidden"></p>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
-    "use strict";
+    const SUPABASE_URL = "https://jhjtkwtpvdeoufqwzylf.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PUK8ZWoG9mnokreYz07ezg_cJt_ueAo";
+    const AUTH_EMAIL_DOMAIN = "@providers.example.com";
+    const MAX_TURBOTV_BYTES = 65536;
+    const MAX_PROFILE_LOGO_CHARS = 90000;
+    const PROFILE_LOGO_DATA_URI_RE = /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/;
+    const ALLOWED_CATEGORIES = new Set([
+      "news",
+      "sports",
+      "movies",
+      "series",
+      "music",
+      "kids",
+      "documentary",
+      "culture",
+      "education",
+      "general",
+      "other"
+    ]);
 
-    /**
-     * =========================================================================
-     * 1. CENTRALIZED UI STRINGS (I18N-READY)
-     * All user-facing interface text lives in this single dictionary object.
-     * =========================================================================
-     */
     const STRINGS = {
-      appTitle: "Provider Panel",
-      skipLink: "Skip to main content",
-      footerText: "TURBO Provider Panel · Session-only authentication · No tracking",
-      signOut: "Sign Out",
-      refresh: "Refresh",
-      cancel: "Cancel",
-      backToListings: "Back to Listings",
-
-      // Login
+      appTitle: "TURBO Provider Panel",
+      panelBadge: "Providers",
+      profileNavBtn: "Profile",
+      listingsNavBtn: "Listings",
+      backToListingsBtn: "Back to Listings",
+      logoutBtn: "Sign Out",
       loginHeading: "Provider Sign In",
-      loginSubtitle: "Enter your assigned Provider ID and access key to manage your channel listings.",
+      loginSubtitle: "Sign in with your Provider ID and access key.",
       providerIdLabel: "Provider ID",
-      providerIdHint: "Your lowercase provider slug (for example: acme-tv).",
       accessKeyLabel: "Access Key",
-      signInButton: "Sign In",
-      signingInButton: "Signing In...",
-      loginMissingFields: "Please enter both your Provider ID and access key.",
-      loginInvalidFormat: "Provider ID may only contain lowercase letters, numbers, and hyphens.",
-      loginFailedTitle: "Sign-in failed",
-      loginInvalidCredentials: "Invalid Provider ID or access key. Please check your credentials and try again.",
-      providerInactiveTitle: "Provider account unavailable",
-      providerNotFound: "No active provider profile is associated with this account. Contact the catalog administrator.",
-      providerInactive: "This provider account is currently inactive. Contact the catalog administrator.",
-
-      // Session & Errors
-      sessionExpiredTitle: "Session ended",
-      sessionExpiredBody: "Your session has expired or is no longer valid. Please sign in again.",
-      networkErrorTitle: "Network error",
-      networkErrorBody: "Unable to reach the TURBO server. Check your internet connection and try again.",
-      serverErrorTitle: "Server error",
-      serverErrorFallback: "An unexpected server error occurred. Please try again shortly.",
-      signedOutTitle: "Signed out",
-      signedOutBody: "You have been signed out and your session has been cleared.",
-
-      // Dashboard
+      loginSubmitBtn: "Sign In",
+      missingCredentials: "Enter both your Provider ID and access key.",
+      signingIn: "Signing in...",
+      invalidCredentials: "Invalid Provider ID or access key.",
+      providerNotFoundOrInactive: "Your provider account was not found or is inactive. Contact the TURBO owner.",
+      sessionExpired: "Your session ended. Please sign in again.",
+      networkError: "Network error while contacting the server. Check your connection and try again.",
+      signedOut: "Signed out.",
       dashboardHeading: "Channel Listings",
-      dashboardSubtitle: "Submit, update, or withdraw your .turbotv channel definitions.",
-      newChannelButton: "+ Submit New Channel",
-      loadingListings: "Loading your channel listings...",
-      emptyListings: "You have not submitted any channel listings yet.",
-      editAction: "Edit",
-      withdrawAction: "Withdraw",
-      reviewNoteLabel: "Reviewer Note",
-      lastUpdatedPrefix: "Updated: ",
-      unnamedChannel: "Untitled Channel",
-
-      // Status Labels
+      dashboardSubtitle: "Submit, edit, or withdraw your channel listings.",
+      openProfileFromDashBtn: "Profile & Logo",
+      refreshBtn: "Refresh",
+      newListingBtn: "New Listing",
+      colChannelName: "Channel",
+      colChannelKey: "Channel Key",
+      colStatus: "Status",
+      colUpdated: "Updated",
+      colActions: "Actions",
       statusPending: "Waiting for review",
       statusApproved: "Live in the Store",
       statusRejected: "Rejected",
       statusWithdrawn: "Withdrawn",
-
-      // Withdraw Confirmation
-      withdrawConfirmPrompt: "Are you sure you want to withdraw this channel listing? It will be removed from review and the Store.",
-      withdrawConfirmYes: "Confirm Withdraw",
-      withdrawConfirmNo: "Keep Listing",
-      withdrawingProgress: "Withdrawing...",
-      withdrawSuccessTitle: "Listing withdrawn",
-      withdrawSuccessBody: "The channel listing has been marked as withdrawn.",
-
-      // Editor (Create & Edit)
-      createHeading: "Submit New Channel",
-      createSubtitle: "Provide a valid .turbotv JSON manifest (maximum 64 KiB).",
+      reviewNotePrefix: "Owner note: ",
+      editBtn: "Edit",
+      withdrawBtn: "Withdraw",
+      emptyListings: "No channel listings yet. Click \"New Listing\" to submit a .turbotv manifest.",
+      loadingListings: "Loading listings...",
+      createHeading: "Submit New Channel Listing",
       editHeading: "Edit Channel Listing",
-      editSubtitle: "Update your .turbotv manifest. Saving resubmits the listing for review.",
-      readonlyKeyLabel: "Channel Key (locked on edit)",
-      readonlyKeyHint: "The channel key cannot be changed once submitted. Keep provider.id and id unchanged.",
-      filePickerLabel: "Load .turbotv file (max 64 KiB)",
-      loadTemplateButton: "Load Example Template",
-      jsonTextareaLabel: "Channel Manifest (.turbotv JSON)",
-      jsonTextareaHint: "Requires version 0, id, name, description (≤300 chars), 2-letter country, categories, languages, https:// URLs, non-empty license.regions, HLS source, and provider.id matching your Provider ID.",
-      submitCreateButton: "Submit for Review",
-      submitEditButton: "Save & Resubmit for Review",
-      submittingButton: "Saving...",
-      fileTooLargeTitle: "File too large",
-      fileTooLargeBody: "The selected file exceeds the 64 KiB (65,536 bytes) limit.",
-      fileReadErrorTitle: "File read error",
-      fileReadErrorBody: "Could not read the selected file. Please ensure it is a valid UTF-8 text/JSON file.",
-      validationErrorTitle: "Manifest validation failed",
-      duplicateKeyTitle: "Duplicate channel key",
-      duplicateKeyBody: "A listing with this channel key already exists. Edit the existing listing instead, or choose a different channel id.",
-      createSuccessTitle: "Channel submitted",
-      createSuccessBody: "Your channel listing has been submitted and is now waiting for review.",
-      editSuccessTitle: "Channel updated",
-      editSuccessBody: "Your changes have been saved and the listing is waiting for review.",
+      closeEditorBtn: "Close",
+      fileInputLabel: "Load .turbotv File (max 64 KiB)",
+      fileInputHint: "Select a .turbotv JSON file up to 64 KiB, or paste/edit the manifest below.",
+      textareaLabel: ".turbotv Manifest (JSON)",
+      validateOnlyBtn: "Validate Manifest",
+      saveListingBtn: "Save Listing",
+      fileTooLarge: "File exceeds the 64 KiB limit.",
+      fileReadError: "Could not read the selected file.",
+      manifestValid: "Manifest is valid.",
+      creatingListing: "Submitting listing...",
+      updatingListing: "Updating listing...",
+      listingCreated: "Listing submitted and waiting for review.",
+      listingUpdated: "Listing updated.",
+      duplicateChannelKey: "A listing with this channel key already exists. Use a unique channel id.",
+      withdrawConfirmTitle: "Confirm Withdrawal",
+      withdrawConfirmText: "Withdraw listing \"{name}\" ({key})? Its status will change to Withdrawn.",
+      confirmWithdrawBtn: "Confirm Withdraw",
+      cancelWithdrawBtn: "Cancel",
+      withdrawingListing: "Withdrawing listing...",
+      listingWithdrawn: "Listing withdrawn.",
+      providerBadgeFormat: "{name} ({slug})",
+      errNotObject: "Manifest must be a JSON object.",
+      errInvalidJson: "Invalid JSON syntax: {message}",
+      errFormat: "Top-level \"format\" must be \"turbotv\".",
+      errVersion: "Top-level \"version\" must be 0.",
+      errId: "Top-level \"id\" must be 1 to 64 characters using lowercase letters, digits, dots, or hyphens.",
+      errUpdated: "Top-level \"updated\" must be a valid ISO date string.",
+      errChannelObj: "\"channel\" must be an object.",
+      errChannelName: "\"channel.name\" must be a non-empty string.",
+      errChannelDesc: "\"channel.description\" must be a string of at most 300 characters.",
+      errChannelCountry: "\"channel.country\" must be a 2-letter uppercase ISO country code.",
+      errChannelLanguages: "\"channel.languages\" must be an array of 1 to 5 BCP 47 language tags.",
+      errChannelCategory: "\"channel.category\" must be one of: news, sports, movies, series, music, kids, documentary, culture, education, general, other.",
+      errChannelLogo: "\"channel.logo\" must be a valid https:// URL.",
+      errProviderObj: "\"provider\" must be an object.",
+      errProviderIdSlug: "\"provider.id\" must match your provider slug (\"{slug}\").",
+      errProviderName: "\"provider.name\" must be a non-empty string.",
+      errProviderWebsite: "\"provider.website\" must be a valid https:// URL.",
+      errSourceObj: "\"source\" must be an object.",
+      errSourceType: "\"source.type\" must be \"hls\".",
+      errSourceUrl: "\"source.url\" must be a valid https:// URL.",
+      errLicenseObj: "\"license\" must be an object.",
+      errLicenseHolder: "\"license.holder\" must be a non-empty string.",
+      errLicenseTermsUrl: "\"license.terms_url\" must be a valid https:// URL.",
+      errLicenseRegions: "\"license.regions\" must be a non-empty array that is either [\"*\"] or 2-letter uppercase ISO country codes.",
 
-      // Validation Messages (shared with automated test suite)
-      valPayloadSize: "Manifest exceeds maximum size of 64 KiB (65,536 bytes).",
-      valInvalidJson: "Invalid JSON syntax. Please check commas, quotes, and brackets.",
-      valNotObject: "Root of .turbotv manifest must be a JSON object.",
-      valVersion: "Field 'version' is required and must be integer 0.",
-      valIdRequired: "Field 'id' is required and must be a non-empty string.",
-      valIdFormat: "Field 'id' must be a lowercase slug (letters a-z, digits 0-9, and hyphens only, e.g. 'news-24').",
-      valName: "Field 'name' is required and must be a non-empty string.",
-      valDescriptionType: "Field 'description' is required and must be a string.",
-      valDescriptionLength: "Field 'description' must be 300 characters or fewer.",
-      valCountry: "Field 'country' is required and must be a 2-letter uppercase ISO country code (e.g. 'US', 'GB', 'DE').",
-      valCategoriesEmpty: "Field 'categories' is required and must be a non-empty array of category strings.",
-      valCategoryInvalid: "Field 'categories' contains an unsupported category: ",
-      valLanguagesEmpty: "Field 'languages' is required and must be a non-empty array of language codes.",
-      valLanguageInvalid: "Field 'languages' contains an invalid language code (use ISO 639 / BCP-47 lowercase, e.g. 'en', 'es', 'pt-BR'): ",
-      valLogoHttps: "Field 'logo', when provided, must be a valid https:// URL.",
-      valProviderObject: "Field 'provider' is required and must be an object.",
-      valProviderId: "Field 'provider.id' is required and must be a non-empty string.",
-      valProviderMismatch: "Field 'provider.id' must match your logged-in Provider ID: ",
-      valProviderWebsiteHttps: "Field 'provider.website', when provided, must be a valid https:// URL.",
-      valLicenseObject: "Field 'license' is required and must be an object.",
-      valLicenseRegions: "Field 'license.regions' is required and must be a non-empty array of 2-letter uppercase country codes (or 'WORLD').",
-      valLicenseRegionInvalid: "Field 'license.regions' contains an invalid region code: ",
-      valLicenseTermsHttps: "Field 'license.terms_url', when provided, must be a valid https:// URL.",
-      valSourceObject: "Field 'source' is required and must be an object.",
-      valSourceType: "Field 'source.type' must be exactly \"hls\".",
-      valSourceUrl: "Field 'source.url' is required and must be a valid https:// URL.",
-      valEpgUrlHttps: "Field 'epg.url', when provided, must be a valid https:// URL.",
-      valChannelKeyLocked: "Channel key cannot change on edit. Expected provider.id + '/' + id to equal: "
+      profileHeading: "Provider Profile",
+      profileSubtitle: "View your approved profile and request updates to your display name or logo.",
+      refreshProfileBtn: "Refresh Profile",
+      loadingProfile: "Loading profile...",
+      currentProfileKindPrefix: "Kind: ",
+      currentProfileSlugPrefix: "Slug: ",
+      noLogoSet: "No logo set",
+      editProfileHeading: "Request Profile Change",
+      editProfileHint: "Changes are reviewed by the TURBO owner before appearing on your profile.",
+      profileDisplayNameLabel: "Display Name",
+      profileDisplayNameHint: "1 to 80 characters after trimming, plain text only.",
+      profileLogoLabel: "Logo Image (PNG, WebP, or JPEG)",
+      profileLogoHint: "Scaled to at most 256 px (or 192 px if needed) and kept within 90,000 characters. Metadata is stripped.",
+      profileLogoPreviewTitle: "New logo preview",
+      clearProfileLogoBtn: "Remove Selected Logo",
+      submitProfileChangeBtn: "Submit Change Request",
+      pendingChangesHeading: "Pending & Rejected Change Requests",
+      pendingChangesSubtitle: "Approved changes are already applied to your active profile above.",
+      noProfileChanges: "No pending or rejected profile changes.",
+      profileNameEmpty: "Display name must be between 1 and 80 characters after trimming.",
+      profileNameTooLong: "Display name must be 80 characters or fewer after trimming.",
+      profileNamePlainText: "Display name must be plain text without control or angle-bracket characters.",
+      profileLogoFileType: "Logo must be a PNG, WebP, or JPEG image.",
+      profileLogoFileRead: "Could not read the selected logo image.",
+      profileLogoDecodeError: "Could not decode the selected logo image.",
+      profileLogoDataUriInvalid: "Generated logo data URI is invalid.",
+      profileLogoTooLarge: "Processed logo exceeds the 90,000-character limit even at 192 px. Choose a simpler image.",
+      profileNothingChanged: "Change the display name or choose a new logo before submitting.",
+      submittingProfileChange: "Submitting profile change...",
+      profileChangeSubmitted: "Submitted. The change will appear after the owner approves it.",
+      profileTooManyPending: "You already have 3 changes waiting for review.",
+      profileChangeStatusPending: "Waiting for review",
+      profileChangeStatusRejected: "Rejected",
+      profileChangeNameLabel: "Requested name: ",
+      profileChangeLogoLabel: "Requested logo: ",
+      profileChangeLogoIncluded: "New logo attached"
     };
 
-    /**
-     * =========================================================================
-     * 2. SUPABASE & FORMAT CONFIGURATION
-     * Only the public publishable key is included.
-     * =========================================================================
-     */
-    const CONFIG = {
-      SUPABASE_URL: "https://jhjtkwtpvdeoufqwzylf.supabase.co",
-      SUPABASE_PUBLISHABLE_KEY: "sb_publishable_PUK8ZWoG9mnokreYz07ezg_cJt_ueAo",
-      PROVIDER_EMAIL_DOMAIN: "@providers.example.com",
-      MAX_FILE_BYTES: 65536, // 64 KiB
-      SESSION_STORAGE_KEY: "turbo_provider_session_v1",
-      TOKEN_REFRESH_BUFFER_SECONDS: 90,
-      ALLOWED_CATEGORIES: [
-        "news",
-        "sports",
-        "entertainment",
-        "movies",
-        "music",
-        "kids",
-        "documentary",
-        "lifestyle",
-        "education",
-        "comedy",
-        "gaming",
-        "science",
-        "tech",
-        "culture",
-        "local",
-        "weather",
-        "other"
-      ]
-    };
+    function formatStr(template, params = {}) {
+      return template.replace(/\{(\w+)\}/g, (_, key) =>
+        Object.prototype.hasOwnProperty.call(params, key) ? String(params[key]) : ""
+      );
+    }
 
-    /**
-     * =========================================================================
-     * 3. PURE .TURBOTV VALIDATOR
-     * Matches docs/turbotv-format.md rules. Returns { valid: boolean, error?: string, data?: object }.
-     * =========================================================================
-     */
-    function isHttpsUrl(value) {
-      if (typeof value !== "string" || !value.startsWith("https://")) {
-        return false;
+    function setLiveMessage(el, message, kind = "info") {
+      if (!el) return;
+      el.textContent = message || "";
+      el.classList.remove("live-error", "live-info", "live-ok");
+      if (message) {
+        el.classList.add(kind === "error" ? "live-error" : kind === "ok" ? "live-ok" : "live-info");
       }
+    }
+
+    function isValidHttpsUrl(value) {
+      if (typeof value !== "string" || value.trim() === "") return false;
       try {
         const parsed = new URL(value);
         return parsed.protocol === "https:" && Boolean(parsed.hostname);
-      } catch (_err) {
+      } catch {
         return false;
       }
     }
 
-    function validateTurboTvManifest(rawText, options) {
-      const opts = options || {};
-      const expectedProviderSlug = opts.expectedProviderSlug || null;
-      const lockedChannelKey = opts.lockedChannelKey || null;
-
-      if (typeof rawText !== "string") {
-        return { valid: false, error: STRINGS.valInvalidJson };
-      }
-
-      // Check UTF-8 byte length <= 64 KiB
-      const byteLength = new TextEncoder().encode(rawText).length;
-      if (byteLength > CONFIG.MAX_FILE_BYTES) {
-        return { valid: false, error: STRINGS.valPayloadSize };
-      }
-
-      let data;
-      try {
-        data = JSON.parse(rawText);
-      } catch (_err) {
-        return { valid: false, error: STRINGS.valInvalidJson };
-      }
-
-      if (!data || typeof data !== "object" || Array.isArray(data)) {
-        return { valid: false, error: STRINGS.valNotObject };
-      }
-
-      // version === 0
-      if (data.version !== 0) {
-        return { valid: false, error: STRINGS.valVersion };
-      }
-
-      // id (slug)
-      if (typeof data.id !== "string" || data.id.trim() === "") {
-        return { valid: false, error: STRINGS.valIdRequired };
-      }
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.id)) {
-        return { valid: false, error: STRINGS.valIdFormat };
-      }
-
-      // name
-      if (typeof data.name !== "string" || data.name.trim() === "") {
-        return { valid: false, error: STRINGS.valName };
-      }
-
-      // description (string, max 300 chars)
-      if (typeof data.description !== "string") {
-        return { valid: false, error: STRINGS.valDescriptionType };
-      }
-      if (data.description.length > 300) {
-        return { valid: false, error: STRINGS.valDescriptionLength };
-      }
-
-      // country (2-letter uppercase ISO 3166-1 alpha-2)
-      if (typeof data.country !== "string" || !/^[A-Z]{2}$/.test(data.country)) {
-        return { valid: false, error: STRINGS.valCountry };
-      }
-
-      // categories (non-empty array of allowed strings)
-      if (!Array.isArray(data.categories) || data.categories.length === 0) {
-        return { valid: false, error: STRINGS.valCategoriesEmpty };
-      }
-      for (let i = 0; i < data.categories.length; i += 1) {
-        const cat = data.categories[i];
-        if (typeof cat !== "string" || CONFIG.ALLOWED_CATEGORIES.indexOf(cat) === -1) {
-          return { valid: false, error: STRINGS.valCategoryInvalid + String(cat) };
-        }
-      }
-
-      // languages (non-empty array of BCP-47 / ISO 639 codes)
-      if (!Array.isArray(data.languages) || data.languages.length === 0) {
-        return { valid: false, error: STRINGS.valLanguagesEmpty };
-      }
-      for (let i = 0; i < data.languages.length; i += 1) {
-        const lang = data.languages[i];
-        if (typeof lang !== "string" || !/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(lang)) {
-          return { valid: false, error: STRINGS.valLanguageInvalid + String(lang) };
-        }
-      }
-
-      // Optional logo (must be https:// if present)
-      if (data.logo !== undefined && data.logo !== null && data.logo !== "") {
-        if (!isHttpsUrl(data.logo)) {
-          return { valid: false, error: STRINGS.valLogoHttps };
-        }
-      }
-
-      // provider object
-      if (!data.provider || typeof data.provider !== "object" || Array.isArray(data.provider)) {
-        return { valid: false, error: STRINGS.valProviderObject };
-      }
-      if (typeof data.provider.id !== "string" || data.provider.id.trim() === "") {
-        return { valid: false, error: STRINGS.valProviderId };
-      }
-      if (expectedProviderSlug && data.provider.id !== expectedProviderSlug) {
-        return { valid: false, error: STRINGS.valProviderMismatch + expectedProviderSlug };
-      }
-      if (data.provider.website !== undefined && data.provider.website !== null && data.provider.website !== "") {
-        if (!isHttpsUrl(data.provider.website)) {
-          return { valid: false, error: STRINGS.valProviderWebsiteHttps };
-        }
-      }
-
-      // license object with non-empty regions
-      if (!data.license || typeof data.license !== "object" || Array.isArray(data.license)) {
-        return { valid: false, error: STRINGS.valLicenseObject };
-      }
-      if (!Array.isArray(data.license.regions) || data.license.regions.length === 0) {
-        return { valid: false, error: STRINGS.valLicenseRegions };
-      }
-      for (let i = 0; i < data.license.regions.length; i += 1) {
-        const region = data.license.regions[i];
-        if (typeof region !== "string" || (!/^[A-Z]{2}$/.test(region) && region !== "WORLD")) {
-          return { valid: false, error: STRINGS.valLicenseRegionInvalid + String(region) };
-        }
-      }
-      if (data.license.terms_url !== undefined && data.license.terms_url !== null && data.license.terms_url !== "") {
-        if (!isHttpsUrl(data.license.terms_url)) {
-          return { valid: false, error: STRINGS.valLicenseTermsHttps };
-        }
-      }
-
-      // source object (type === "hls", url https://)
-      if (!data.source || typeof data.source !== "object" || Array.isArray(data.source)) {
-        return { valid: false, error: STRINGS.valSourceObject };
-      }
-      if (data.source.type !== "hls") {
-        return { valid: false, error: STRINGS.valSourceType };
-      }
-      if (!isHttpsUrl(data.source.url)) {
-        return { valid: false, error: STRINGS.valSourceUrl };
-      }
-
-      // Optional epg.url (https:// only if present)
-      if (data.epg && typeof data.epg === "object" && data.epg.url !== undefined && data.epg.url !== null && data.epg.url !== "") {
-        if (!isHttpsUrl(data.epg.url)) {
-          return { valid: false, error: STRINGS.valEpgUrlHttps };
-        }
-      }
-
-      // Enforce immutable channel_key on edit
-      const derivedKey = data.provider.id + "/" + data.id;
-      if (lockedChannelKey && derivedKey !== lockedChannelKey) {
-        return { valid: false, error: STRINGS.valChannelKeyLocked + lockedChannelKey };
-      }
-
-      return { valid: true, data: data, channelKey: derivedKey };
+    function isIsoDateString(value) {
+      if (typeof value !== "string" || value.trim() === "") return false;
+      const isoPattern = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/;
+      if (!isoPattern.test(value.trim())) return false;
+      const timestamp = Date.parse(value);
+      return Number.isFinite(timestamp);
     }
 
-    /**
-     * =========================================================================
-     * 4. APPLICATION STATE & SESSION MANAGEMENT (sessionStorage ONLY)
-     * Never stores the provider's password/access key.
-     * =========================================================================
-     */
+    function isBcp47Tag(tag) {
+      return typeof tag === "string" && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(tag);
+    }
+
+    function isIsoCountryCode(code) {
+      return typeof code === "string" && /^[A-Z]{2}$/.test(code);
+    }
+
+    function validateTurboTv(rawText, providerSlug) {
+      const errors = [];
+      let doc;
+      try {
+        doc = JSON.parse(rawText);
+      } catch (err) {
+        return {
+          ok: false,
+          errors: [formatStr(STRINGS.errInvalidJson, { message: err && err.message ? err.message : "parse error" })],
+          data: null
+        };
+      }
+
+      if (!doc || typeof doc !== "object" || Array.isArray(doc)) {
+        return { ok: false, errors: [STRINGS.errNotObject], data: null };
+      }
+
+      if (doc.format !== "turbotv") {
+        errors.push(STRINGS.errFormat);
+      }
+
+      if (doc.version !== 0) {
+        errors.push(STRINGS.errVersion);
+      }
+
+      if (typeof doc.id !== "string" || !/^[a-z0-9.-]{1,64}$/.test(doc.id)) {
+        errors.push(STRINGS.errId);
+      }
+
+      if (!isIsoDateString(doc.updated)) {
+        errors.push(STRINGS.errUpdated);
+      }
+
+      if (!doc.channel || typeof doc.channel !== "object" || Array.isArray(doc.channel)) {
+        errors.push(STRINGS.errChannelObj);
+      } else {
+        if (typeof doc.channel.name !== "string" || doc.channel.name.trim() === "") {
+          errors.push(STRINGS.errChannelName);
+        }
+        if (doc.channel.description !== undefined) {
+          if (typeof doc.channel.description !== "string" || doc.channel.description.length > 300) {
+            errors.push(STRINGS.errChannelDesc);
+          }
+        }
+        if (!isIsoCountryCode(doc.channel.country)) {
+          errors.push(STRINGS.errChannelCountry);
+        }
+        if (
+          !Array.isArray(doc.channel.languages) ||
+          doc.channel.languages.length < 1 ||
+          doc.channel.languages.length > 5 ||
+          !doc.channel.languages.every(isBcp47Tag)
+        ) {
+          errors.push(STRINGS.errChannelLanguages);
+        }
+        if (typeof doc.channel.category !== "string" || !ALLOWED_CATEGORIES.has(doc.channel.category)) {
+          errors.push(STRINGS.errChannelCategory);
+        }
+        const logoUrl = doc.channel.logo && typeof doc.channel.logo === "object" ? doc.channel.logo.url : doc.channel.logo;
+        if (doc.channel.logo !== undefined && !isValidHttpsUrl(logoUrl)) {
+          errors.push(STRINGS.errChannelLogo);
+        }
+      }
+
+      if (!doc.provider || typeof doc.provider !== "object" || Array.isArray(doc.provider)) {
+        errors.push(STRINGS.errProviderObj);
+      } else {
+        if (typeof doc.provider.id !== "string" || doc.provider.id !== providerSlug) {
+          errors.push(formatStr(STRINGS.errProviderIdSlug, { slug: providerSlug || "" }));
+        }
+        if (typeof doc.provider.name !== "string" || doc.provider.name.trim() === "") {
+          errors.push(STRINGS.errProviderName);
+        }
+        if (!isValidHttpsUrl(doc.provider.website)) {
+          errors.push(STRINGS.errProviderWebsite);
+        }
+      }
+
+      if (!doc.source || typeof doc.source !== "object" || Array.isArray(doc.source)) {
+        errors.push(STRINGS.errSourceObj);
+      } else {
+        if (doc.source.type !== "hls") {
+          errors.push(STRINGS.errSourceType);
+        }
+        if (!isValidHttpsUrl(doc.source.url)) {
+          errors.push(STRINGS.errSourceUrl);
+        }
+      }
+
+      if (!doc.license || typeof doc.license !== "object" || Array.isArray(doc.license)) {
+        errors.push(STRINGS.errLicenseObj);
+      } else {
+        if (typeof doc.license.holder !== "string" || doc.license.holder.trim() === "") {
+          errors.push(STRINGS.errLicenseHolder);
+        }
+        if (!isValidHttpsUrl(doc.license.terms_url)) {
+          errors.push(STRINGS.errLicenseTermsUrl);
+        }
+        const regions = doc.license.regions;
+        const isWildcardOnly = Array.isArray(regions) && regions.length === 1 && regions[0] === "*";
+        const isCountryArray =
+          Array.isArray(regions) &&
+          regions.length > 0 &&
+          regions.every((r) => typeof r === "string" && isIsoCountryCode(r));
+        if (!isWildcardOnly && !isCountryArray) {
+          errors.push(STRINGS.errLicenseRegions);
+        }
+      }
+
+      return {
+        ok: errors.length === 0,
+        errors,
+        data: errors.length === 0 ? doc : null
+      };
+    }
+
+    function validateProfileName(rawName) {
+      if (typeof rawName !== "string") {
+        return { ok: false, error: STRINGS.profileNameEmpty, value: "" };
+      }
+      const trimmed = rawName.trim();
+      if (trimmed.length < 1) {
+        return { ok: false, error: STRINGS.profileNameEmpty, value: "" };
+      }
+      if (trimmed.length > 80) {
+        return { ok: false, error: STRINGS.profileNameTooLong, value: "" };
+      }
+      if (/[\u0000-\u001F\u007F<>]/.test(trimmed)) {
+        return { ok: false, error: STRINGS.profileNamePlainText, value: "" };
+      }
+      return { ok: true, error: "", value: trimmed };
+    }
+
+    function validateProfileLogo(dataUri) {
+      if (typeof dataUri !== "string" || !dataUri) {
+        return { ok: false, error: STRINGS.profileLogoDataUriInvalid };
+      }
+      if (dataUri.length > MAX_PROFILE_LOGO_CHARS) {
+        return { ok: false, error: STRINGS.profileLogoTooLarge };
+      }
+      if (!PROFILE_LOGO_DATA_URI_RE.test(dataUri)) {
+        return { ok: false, error: STRINGS.profileLogoDataUriInvalid };
+      }
+      return { ok: true, error: "" };
+    }
+
+    const SESSION_KEY = "turbo_provider_session_v1";
+
     const state = {
-      session: null,      // { access_token, refresh_token, expires_at, user: { id, email } }
-      provider: null,     // { slug, display_name, kind, active }
+      session: null,
+      provider: null,
       listings: [],
-      editingListing: null, // null when creating; listing object when editing
-      refreshTimerId: null
+      editingId: null,
+      pendingWithdraw: null,
+      refreshTimer: null,
+      activeView: "listings", // "listings" | "profile"
+      profileChanges: [],
+      pendingLogoDataUri: null
     };
 
-    function saveSession(sessionObj) {
-      state.session = sessionObj;
+    function loadSession() {
       try {
-        window.sessionStorage.setItem(CONFIG.SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
-      } catch (_err) {
-        // Ignore storage quota errors in restricted frames; in-memory state still works
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.access_token !== "string") return null;
+        return parsed;
+      } catch {
+        return null;
       }
+    }
+
+    function saveSession(sessionObj) {
+      if (!sessionObj) {
+        sessionStorage.removeItem(SESSION_KEY);
+        state.session = null;
+        return;
+      }
+      const expiresAt =
+        typeof sessionObj.expires_at === "number"
+          ? sessionObj.expires_at
+          : Math.floor(Date.now() / 1000) + (Number(sessionObj.expires_in) || 3600);
+
+      const safeSession = {
+        access_token: sessionObj.access_token,
+        refresh_token: sessionObj.refresh_token || "",
+        expires_at: expiresAt,
+        expires_in: Number(sessionObj.expires_in) || 3600,
+        user: sessionObj.user ? { id: sessionObj.user.id, email: sessionObj.user.email } : null
+      };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(safeSession));
+      state.session = safeSession;
       scheduleTokenRefresh();
     }
 
-    function loadSessionFromStorage() {
-      try {
-        const raw = window.sessionStorage.getItem(CONFIG.SESSION_STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.access_token && parsed.refresh_token && parsed.user && parsed.user.id) {
-          return parsed;
-        }
-      } catch (_err) {
-        // Corrupted sessionStorage entry
+    function clearAllSessionState() {
+      if (state.refreshTimer) {
+        clearTimeout(state.refreshTimer);
+        state.refreshTimer = null;
       }
-      return null;
-    }
-
-    function clearSessionStorage() {
-      if (state.refreshTimerId !== null) {
-        window.clearTimeout(state.refreshTimerId);
-        state.refreshTimerId = null;
-      }
+      sessionStorage.removeItem(SESSION_KEY);
       state.session = null;
       state.provider = null;
       state.listings = [];
-      state.editingListing = null;
-      try {
-        window.sessionStorage.removeItem(CONFIG.SESSION_STORAGE_KEY);
-      } catch (_err) {
-        // Ignore
-      }
+      state.editingId = null;
+      state.pendingWithdraw = null;
+      state.activeView = "listings";
+      state.profileChanges = [];
+      state.pendingLogoDataUri = null;
     }
 
     function scheduleTokenRefresh() {
-      if (state.refreshTimerId !== null) {
-        window.clearTimeout(state.refreshTimerId);
-        state.refreshTimerId = null;
+      if (state.refreshTimer) {
+        clearTimeout(state.refreshTimer);
+        state.refreshTimer = null;
       }
-      if (!state.session || !state.session.expires_at) return;
-
-      const nowSeconds = Math.floor(Date.now() / 1000);
-      const secondsUntilRefresh = Math.max(
-        10,
-        state.session.expires_at - nowSeconds - CONFIG.TOKEN_REFRESH_BUFFER_SECONDS
-      );
-
-      state.refreshTimerId = window.setTimeout(function () {
-        refreshAccessToken().catch(function () {
-          // If background refresh fails, handleSessionExpired will run if needed
-        });
-      }, secondsUntilRefresh * 1000);
+      if (!state.session || !state.session.refresh_token || !state.session.expires_at) {
+        return;
+      }
+      const nowSec = Math.floor(Date.now() / 1000);
+      const refreshInMs = Math.max((state.session.expires_at - nowSec - 60) * 1000, 5000);
+      state.refreshTimer = setTimeout(async () => {
+        await refreshAccessToken();
+      }, refreshInMs);
     }
 
     async function refreshAccessToken() {
       if (!state.session || !state.session.refresh_token) {
-        throw new Error("NO_REFRESH_TOKEN");
+        handleSessionEnded();
+        return false;
       }
-
-      const response = await fetch(CONFIG.SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
-        method: "POST",
-        headers: {
-          "apikey": CONFIG.SUPABASE_PUBLISHABLE_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          refresh_token: state.session.refresh_token
-        })
-      });
-
-      if (!response.ok) {
-        handleSessionExpired();
-        throw new Error("REFRESH_FAILED");
-      }
-
-      const payload = await response.json();
-      const expiresAt = payload.expires_at || (Math.floor(Date.now() / 1000) + (payload.expires_in || 3600));
-      saveSession({
-        access_token: payload.access_token,
-        refresh_token: payload.refresh_token,
-        expires_at: expiresAt,
-        user: payload.user || state.session.user
-      });
-    }
-
-    async function ensureValidAccessToken() {
-      if (!state.session) {
-        throw new Error("NO_SESSION");
-      }
-      const nowSeconds = Math.floor(Date.now() / 1000);
-      if (state.session.expires_at && nowSeconds >= state.session.expires_at - 30) {
-        await refreshAccessToken();
-      }
-      return state.session.access_token;
-    }
-
-    /**
-     * =========================================================================
-     * 5. SUPABASE REST & AUTH API CLIENT
-     * =========================================================================
-     */
-    async function parseSafeErrorMessage(response) {
       try {
-        const data = await response.json();
-        return data.msg || data.error_description || data.message || data.hint || STRINGS.serverErrorFallback;
-      } catch (_err) {
-        return STRINGS.serverErrorFallback;
-      }
-    }
-
-    async function supabaseFetch(path, options, allowRetry) {
-      const token = await ensureValidAccessToken();
-      const opts = options || {};
-      const headers = Object.assign(
-        {
-          "apikey": CONFIG.SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + token
-        },
-        opts.headers || {}
-      );
-
-      let response;
-      try {
-        response = await fetch(CONFIG.SUPABASE_URL + path, {
-          method: opts.method || "GET",
-          headers: headers,
-          body: opts.body
-        });
-      } catch (_networkErr) {
-        const err = new Error(STRINGS.networkErrorBody);
-        err.code = "NETWORK_ERROR";
-        throw err;
-      }
-
-      if (response.status === 401 && allowRetry !== false) {
-        try {
-          await refreshAccessToken();
-          return supabaseFetch(path, options, false);
-        } catch (_refreshErr) {
-          handleSessionExpired();
-          const err = new Error(STRINGS.sessionExpiredBody);
-          err.code = "UNAUTHORIZED";
-          throw err;
-        }
-      }
-
-      if (response.status === 401) {
-        handleSessionExpired();
-        const err = new Error(STRINGS.sessionExpiredBody);
-        err.code = "UNAUTHORIZED";
-        throw err;
-      }
-
-      return response;
-    }
-
-    async function signInWithProviderId(providerId, accessKey) {
-      const email = providerId.toLowerCase() + CONFIG.PROVIDER_EMAIL_DOMAIN;
-      let response;
-      try {
-        response = await fetch(CONFIG.SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
           method: "POST",
           headers: {
-            "apikey": CONFIG.SUPABASE_PUBLISHABLE_KEY,
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY
           },
-          body: JSON.stringify({
-            email: email,
-            password: accessKey
-          })
+          body: JSON.stringify({ refresh_token: state.session.refresh_token })
         });
-      } catch (_networkErr) {
-        const err = new Error(STRINGS.networkErrorBody);
-        err.code = "NETWORK_ERROR";
-        throw err;
-      }
-
-      if (!response.ok) {
-        const msg = response.status === 400 || response.status === 401
-          ? STRINGS.loginInvalidCredentials
-          : await parseSafeErrorMessage(response);
-        const err = new Error(msg);
-        err.code = "AUTH_ERROR";
-        throw err;
-      }
-
-      const authData = await response.json();
-      const expiresAt = authData.expires_at || (Math.floor(Date.now() / 1000) + (authData.expires_in || 3600));
-      saveSession({
-        access_token: authData.access_token,
-        refresh_token: authData.refresh_token,
-        expires_at: expiresAt,
-        user: authData.user
-      });
-
-      // Verify provider record exists and is active
-      const providerRes = await supabaseFetch(
-        "/rest/v1/providers?select=slug,display_name,kind,active&id=eq." + encodeURIComponent(authData.user.id),
-        { method: "GET" }
-      );
-
-      if (!providerRes.ok) {
-        await performSignOut(true);
-        const err = new Error(await parseSafeErrorMessage(providerRes));
-        err.code = "PROVIDER_FETCH_ERROR";
-        throw err;
-      }
-
-      const rows = await providerRes.json();
-      if (!Array.isArray(rows) || rows.length === 0) {
-        await performSignOut(true);
-        const err = new Error(STRINGS.providerNotFound);
-        err.code = "PROVIDER_MISSING";
-        throw err;
-      }
-
-      const provider = rows[0];
-      if (provider.active !== true) {
-        await performSignOut(true);
-        const err = new Error(STRINGS.providerInactive);
-        err.code = "PROVIDER_INACTIVE";
-        throw err;
-      }
-
-      state.provider = provider;
-      return provider;
-    }
-
-    async function performSignOut(silent) {
-      const currentToken = state.session ? state.session.access_token : null;
-      clearSessionStorage();
-
-      if (currentToken) {
-        try {
-          await fetch(CONFIG.SUPABASE_URL + "/auth/v1/logout", {
-            method: "POST",
-            headers: {
-              "apikey": CONFIG.SUPABASE_PUBLISHABLE_KEY,
-              "Authorization": "Bearer " + currentToken
-            }
-          });
-        } catch (_err) {
-          // Best-effort server logout; local sessionStorage is already cleared
+        if (!res.ok) {
+          handleSessionEnded();
+          return false;
         }
+        const data = await res.json();
+        saveSession(data);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function handleSessionEnded() {
+      clearAllSessionState();
+      renderView();
+      setLiveMessage(document.getElementById("loginFeedback"), STRINGS.sessionExpired, "error");
+    }
+
+    async function apiRequest(pathAndQuery, options = {}) {
+      if (!state.session || !state.session.access_token) {
+        handleSessionEnded();
+        throw new Error(STRINGS.sessionExpired);
       }
 
-      renderSignedOutView(silent);
+      const headers = {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${state.session.access_token}`,
+        ...(options.headers || {})
+      };
+
+      let res;
+      try {
+        res = await fetch(`${SUPABASE_URL}${pathAndQuery}`, {
+          ...options,
+          headers
+        });
+      } catch {
+        throw new Error(STRINGS.networkError);
+      }
+
+      if (res.status === 401) {
+        handleSessionEnded();
+        throw new Error(STRINGS.sessionExpired);
+      }
+
+      return res;
     }
 
-    function handleSessionExpired() {
-      clearSessionStorage();
-      renderSignedOutView(true);
-      showGlobalBanner(STRINGS.sessionExpiredTitle, STRINGS.sessionExpiredBody, "error");
+    function getInitialLetter(name) {
+      if (typeof name !== "string") return "?";
+      const trimmed = name.trim();
+      return trimmed ? trimmed.charAt(0).toUpperCase() : "?";
     }
 
-    /**
-     * =========================================================================
-     * 6. DOM REFERENCES & SAFE RENDERING HELPERS (textContent ONLY)
-     * =========================================================================
-     */
-    const dom = {
-      skipLink: document.getElementById("skip-link"),
-      appTitle: document.getElementById("app-title"),
-      footerText: document.getElementById("footer-text"),
-      headerSessionControls: document.getElementById("header-session-controls"),
-      providerDisplayName: document.getElementById("provider-display-name"),
-      providerSlugBadge: document.getElementById("provider-slug-badge"),
-      providerKindBadge: document.getElementById("provider-kind-badge"),
-      signOutBtn: document.getElementById("sign-out-btn"),
-
-      globalBanner: document.getElementById("global-banner"),
-      globalBannerTitle: document.getElementById("global-banner-title"),
-      globalBannerBody: document.getElementById("global-banner-body"),
-
-      // Login
-      viewLogin: document.getElementById("view-login"),
-      loginHeading: document.getElementById("login-heading"),
-      loginSubtitle: document.getElementById("login-subtitle"),
-      loginErrorBanner: document.getElementById("login-error-banner"),
-      loginErrorTitle: document.getElementById("login-error-title"),
-      loginErrorBody: document.getElementById("login-error-body"),
-      loginForm: document.getElementById("login-form"),
-      labelProviderId: document.getElementById("label-provider-id"),
-      providerIdInput: document.getElementById("provider-id-input"),
-      hintProviderId: document.getElementById("hint-provider-id"),
-      labelAccessKey: document.getElementById("label-access-key"),
-      accessKeyInput: document.getElementById("access-key-input"),
-      loginSubmitBtn: document.getElementById("login-submit-btn"),
-
-      // Dashboard
-      viewDashboard: document.getElementById("view-dashboard"),
-      dashboardHeading: document.getElementById("dashboard-heading"),
-      dashboardSubtitle: document.getElementById("dashboard-subtitle"),
-      refreshListingsBtn: document.getElementById("refresh-listings-btn"),
-      newListingBtn: document.getElementById("new-listing-btn"),
-      listingsLoading: document.getElementById("listings-loading"),
-      listingsLoadingText: document.getElementById("listings-loading-text"),
-      listingsEmpty: document.getElementById("listings-empty"),
-      listingsEmptyText: document.getElementById("listings-empty-text"),
-      emptyNewListingBtn: document.getElementById("empty-new-listing-btn"),
-      listingsList: document.getElementById("listings-list"),
-
-      // Editor
-      viewEditor: document.getElementById("view-editor"),
-      editorHeading: document.getElementById("editor-heading"),
-      editorSubtitle: document.getElementById("editor-subtitle"),
-      editorBackBtn: document.getElementById("editor-back-btn"),
-      editorErrorBanner: document.getElementById("editor-error-banner"),
-      editorErrorTitle: document.getElementById("editor-error-title"),
-      editorErrorBody: document.getElementById("editor-error-body"),
-      editorForm: document.getElementById("editor-form"),
-      readonlyKeyGroup: document.getElementById("readonly-key-group"),
-      labelReadonlyKey: document.getElementById("label-readonly-key"),
-      readonlyChannelKey: document.getElementById("readonly-channel-key"),
-      hintReadonlyKey: document.getElementById("hint-readonly-key"),
-      labelFilePicker: document.getElementById("label-file-picker"),
-      turbotvFileInput: document.getElementById("turbotv-file-input"),
-      loadTemplateBtn: document.getElementById("load-template-btn"),
-      labelJsonTextarea: document.getElementById("label-json-textarea"),
-      turbotvJsonInput: document.getElementById("turbotv-json-input"),
-      hintJsonTextarea: document.getElementById("hint-json-textarea"),
-      editorSubmitBtn: document.getElementById("editor-submit-btn"),
-      editorCancelBtn: document.getElementById("editor-cancel-btn")
-    };
+    function applyAvatarElement(imgEl, fallbackEl, logoUri, displayName) {
+      const check = validateProfileLogo(logoUri);
+      if (check.ok) {
+        imgEl.src = logoUri;
+        imgEl.alt = displayName || "";
+        imgEl.classList.remove("hidden");
+        fallbackEl.classList.add("hidden");
+        fallbackEl.textContent = "";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.alt = "";
+        imgEl.classList.add("hidden");
+        fallbackEl.textContent = getInitialLetter(displayName);
+        fallbackEl.classList.remove("hidden");
+      }
+    }
 
     function applyStaticStrings() {
-      dom.skipLink.textContent = STRINGS.skipLink;
-      dom.appTitle.textContent = STRINGS.appTitle;
-      dom.footerText.textContent = STRINGS.footerText;
-      dom.signOutBtn.textContent = STRINGS.signOut;
+      document.title = STRINGS.appTitle;
+      document.getElementById("appTitle").textContent = STRINGS.appTitle;
+      document.getElementById("panelBadge").textContent = STRINGS.panelBadge;
+      document.getElementById("headerProfileBtn").textContent = STRINGS.profileNavBtn;
+      document.getElementById("headerListingsBtn").textContent = STRINGS.listingsNavBtn;
+      document.getElementById("backToListingsBtn").textContent = STRINGS.backToListingsBtn;
+      document.getElementById("logoutBtn").textContent = STRINGS.logoutBtn;
 
-      dom.loginHeading.textContent = STRINGS.loginHeading;
-      dom.loginSubtitle.textContent = STRINGS.loginSubtitle;
-      dom.labelProviderId.textContent = STRINGS.providerIdLabel;
-      dom.hintProviderId.textContent = STRINGS.providerIdHint;
-      dom.labelAccessKey.textContent = STRINGS.accessKeyLabel;
-      dom.loginSubmitBtn.textContent = STRINGS.signInButton;
+      document.getElementById("loginHeading").textContent = STRINGS.loginHeading;
+      document.getElementById("loginSubtitle").textContent = STRINGS.loginSubtitle;
+      document.getElementById("providerIdLabel").textContent = STRINGS.providerIdLabel;
+      document.getElementById("accessKeyLabel").textContent = STRINGS.accessKeyLabel;
+      document.getElementById("loginSubmitBtn").textContent = STRINGS.loginSubmitBtn;
 
-      dom.dashboardHeading.textContent = STRINGS.dashboardHeading;
-      dom.dashboardSubtitle.textContent = STRINGS.dashboardSubtitle;
-      dom.refreshListingsBtn.textContent = STRINGS.refresh;
-      dom.newListingBtn.textContent = STRINGS.newChannelButton;
-      dom.listingsLoadingText.textContent = STRINGS.loadingListings;
-      dom.listingsEmptyText.textContent = STRINGS.emptyListings;
-      dom.emptyNewListingBtn.textContent = STRINGS.newChannelButton;
+      document.getElementById("dashboardHeading").textContent = STRINGS.dashboardHeading;
+      document.getElementById("dashboardSubtitle").textContent = STRINGS.dashboardSubtitle;
+      document.getElementById("openProfileFromDashBtn").textContent = STRINGS.openProfileFromDashBtn;
+      document.getElementById("refreshBtn").textContent = STRINGS.refreshBtn;
+      document.getElementById("newListingBtn").textContent = STRINGS.newListingBtn;
 
-      dom.editorBackBtn.textContent = STRINGS.backToListings;
-      dom.labelReadonlyKey.textContent = STRINGS.readonlyKeyLabel;
-      dom.hintReadonlyKey.textContent = STRINGS.readonlyKeyHint;
-      dom.labelFilePicker.textContent = STRINGS.filePickerLabel;
-      dom.loadTemplateBtn.textContent = STRINGS.loadTemplateButton;
-      dom.labelJsonTextarea.textContent = STRINGS.jsonTextareaLabel;
-      dom.hintJsonTextarea.textContent = STRINGS.jsonTextareaHint;
-      dom.editorCancelBtn.textContent = STRINGS.cancel;
+      document.getElementById("colChannelName").textContent = STRINGS.colChannelName;
+      document.getElementById("colChannelKey").textContent = STRINGS.colChannelKey;
+      document.getElementById("colStatus").textContent = STRINGS.colStatus;
+      document.getElementById("colUpdated").textContent = STRINGS.colUpdated;
+      document.getElementById("colActions").textContent = STRINGS.colActions;
+      document.getElementById("emptyListingsMsg").textContent = STRINGS.emptyListings;
+
+      document.getElementById("closeEditorBtn").textContent = STRINGS.closeEditorBtn;
+      document.getElementById("fileInputLabel").textContent = STRINGS.fileInputLabel;
+      document.getElementById("fileInputHint").textContent = STRINGS.fileInputHint;
+      document.getElementById("textareaLabel").textContent = STRINGS.textareaLabel;
+      document.getElementById("validateOnlyBtn").textContent = STRINGS.validateOnlyBtn;
+      document.getElementById("saveListingBtn").textContent = STRINGS.saveListingBtn;
+
+      document.getElementById("withdrawConfirmTitle").textContent = STRINGS.withdrawConfirmTitle;
+      document.getElementById("confirmWithdrawBtn").textContent = STRINGS.confirmWithdrawBtn;
+      document.getElementById("cancelWithdrawBtn").textContent = STRINGS.cancelWithdrawBtn;
+
+      document.getElementById("profileHeading").textContent = STRINGS.profileHeading;
+      document.getElementById("profileSubtitle").textContent = STRINGS.profileSubtitle;
+      document.getElementById("refreshProfileBtn").textContent = STRINGS.refreshProfileBtn;
+      document.getElementById("editProfileHeading").textContent = STRINGS.editProfileHeading;
+      document.getElementById("editProfileHint").textContent = STRINGS.editProfileHint;
+      document.getElementById("profileDisplayNameLabel").textContent = STRINGS.profileDisplayNameLabel;
+      document.getElementById("profileDisplayNameHint").textContent = STRINGS.profileDisplayNameHint;
+      document.getElementById("profileLogoLabel").textContent = STRINGS.profileLogoLabel;
+      document.getElementById("profileLogoHint").textContent = STRINGS.profileLogoHint;
+      document.getElementById("profileLogoPreviewTitle").textContent = STRINGS.profileLogoPreviewTitle;
+      document.getElementById("clearProfileLogoBtn").textContent = STRINGS.clearProfileLogoBtn;
+      document.getElementById("submitProfileChangeBtn").textContent = STRINGS.submitProfileChangeBtn;
+      document.getElementById("pendingChangesHeading").textContent = STRINGS.pendingChangesHeading;
+      document.getElementById("pendingChangesSubtitle").textContent = STRINGS.pendingChangesSubtitle;
+      document.getElementById("noProfileChangesMsg").textContent = STRINGS.noProfileChanges;
     }
 
-    function showGlobalBanner(title, body, type) {
-      dom.globalBannerTitle.textContent = title;
-      dom.globalBannerBody.textContent = body;
-      dom.globalBanner.classList.remove("hidden", "banner-error", "banner-success");
-      dom.globalBanner.classList.add(type === "error" ? "banner-error" : "banner-success");
-      dom.globalBanner.setAttribute("role", type === "error" ? "alert" : "status");
-    }
+    function renderView() {
+      const loggedIn = Boolean(state.session && state.session.access_token && state.provider);
+      const loginSection = document.getElementById("loginSection");
+      const dashboardSection = document.getElementById("dashboardSection");
+      const profileSection = document.getElementById("profileSection");
+      const sessionBar = document.getElementById("sessionBar");
+      const providerBadge = document.getElementById("providerBadge");
+      const headerProfileBtn = document.getElementById("headerProfileBtn");
+      const headerListingsBtn = document.getElementById("headerListingsBtn");
+      const headerLogoImg = document.getElementById("headerLogoImg");
+      const headerLogoFallback = document.getElementById("headerLogoFallback");
 
-    function hideGlobalBanner() {
-      dom.globalBanner.classList.add("hidden");
-    }
-
-    function showLoginError(title, body) {
-      dom.loginErrorTitle.textContent = title;
-      dom.loginErrorBody.textContent = body;
-      dom.loginErrorBanner.classList.remove("hidden");
-    }
-
-    function hideLoginError() {
-      dom.loginErrorBanner.classList.add("hidden");
-    }
-
-    function showEditorError(title, body) {
-      dom.editorErrorTitle.textContent = title;
-      dom.editorErrorBody.textContent = body;
-      dom.editorErrorBanner.classList.remove("hidden");
-      dom.editorErrorBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function hideEditorError() {
-      dom.editorErrorBanner.classList.add("hidden");
-    }
-
-    function switchView(viewName) {
-      dom.viewLogin.classList.add("hidden");
-      dom.viewDashboard.classList.add("hidden");
-      dom.viewEditor.classList.add("hidden");
-
-      if (viewName === "login") {
-        dom.viewLogin.classList.remove("hidden");
-      } else if (viewName === "dashboard") {
-        dom.viewDashboard.classList.remove("hidden");
-      } else if (viewName === "editor") {
-        dom.viewEditor.classList.remove("hidden");
-      }
-    }
-
-    function renderSignedOutView(silent) {
-      dom.headerSessionControls.classList.add("hidden");
-      dom.providerDisplayName.textContent = "";
-      dom.providerSlugBadge.textContent = "";
-      dom.providerKindBadge.textContent = "";
-      dom.accessKeyInput.value = "";
-      hideLoginError();
-      switchView("login");
-      if (!silent) {
-        showGlobalBanner(STRINGS.signedOutTitle, STRINGS.signedOutBody, "success");
-      }
-    }
-
-    function renderAuthenticatedHeader() {
-      if (!state.provider) return;
-      dom.providerDisplayName.textContent = state.provider.display_name || state.provider.slug;
-      dom.providerSlugBadge.textContent = state.provider.slug;
-      dom.providerKindBadge.textContent = state.provider.kind || "community";
-      dom.headerSessionControls.classList.remove("hidden");
-    }
-
-    /**
-     * =========================================================================
-     * 7. LISTINGS DASHBOARD & WITHDRAW FLOW
-     * =========================================================================
-     */
-    function getStatusInfo(status) {
-      switch (status) {
-        case "approved":
-          return { label: STRINGS.statusApproved, className: "status-approved" };
-        case "rejected":
-          return { label: STRINGS.statusRejected, className: "status-rejected" };
-        case "withdrawn":
-          return { label: STRINGS.statusWithdrawn, className: "status-withdrawn" };
-        case "pending":
-        default:
-          return { label: STRINGS.statusPending, className: "status-pending" };
-      }
-    }
-
-    function formatTimestamp(isoString) {
-      if (!isoString) return "";
-      try {
-        const d = new Date(isoString);
-        if (Number.isNaN(d.getTime())) return isoString;
-        return d.toLocaleString(undefined, {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-      } catch (_err) {
-        return isoString;
-      }
-    }
-
-    async function fetchAndRenderListings() {
-      dom.listingsLoading.classList.remove("hidden");
-      dom.listingsEmpty.classList.add("hidden");
-      dom.listingsList.textContent = "";
-
-      try {
-        const response = await supabaseFetch(
-          "/rest/v1/listings?select=id,provider_id,channel_key,data,status,review_note,updated_at,approved_at&order=updated_at.desc",
-          { method: "GET" }
-        );
-
-        if (!response.ok) {
-          const msg = await parseSafeErrorMessage(response);
-          showGlobalBanner(STRINGS.serverErrorTitle, msg, "error");
-          dom.listingsLoading.classList.add("hidden");
-          return;
-        }
-
-        const listings = await response.json();
-        state.listings = Array.isArray(listings) ? listings : [];
-        dom.listingsLoading.classList.add("hidden");
-        renderListingsList();
-      } catch (err) {
-        dom.listingsLoading.classList.add("hidden");
-        if (err.code !== "UNAUTHORIZED") {
-          showGlobalBanner(STRINGS.networkErrorTitle, err.message || STRINGS.networkErrorBody, "error");
-        }
-      }
-    }
-
-    function renderListingsList() {
-      dom.listingsList.textContent = "";
-
-      if (state.listings.length === 0) {
-        dom.listingsEmpty.classList.remove("hidden");
+      if (!loggedIn) {
+        loginSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        profileSection.classList.add("hidden");
+        sessionBar.classList.add("hidden");
+        headerProfileBtn.classList.add("hidden");
+        headerListingsBtn.classList.add("hidden");
+        headerLogoImg.classList.add("hidden");
+        headerLogoFallback.classList.add("hidden");
+        providerBadge.textContent = "";
         return;
       }
 
-      dom.listingsEmpty.classList.add("hidden");
-
-      state.listings.forEach(function (listing) {
-        const li = document.createElement("li");
-        li.className = "listing-card";
-
-        // Top row: channel name, channel_key, and status badge
-        const topRow = document.createElement("div");
-        topRow.className = "listing-top";
-
-        const titleWrap = document.createElement("div");
-        const titleEl = document.createElement("h2");
-        titleEl.className = "listing-title";
-        const channelName = (listing.data && typeof listing.data.name === "string" && listing.data.name.trim())
-          ? listing.data.name
-          : STRINGS.unnamedChannel;
-        titleEl.textContent = channelName;
-
-        const keyEl = document.createElement("p");
-        keyEl.className = "listing-key";
-        keyEl.textContent = listing.channel_key || "";
-
-        titleWrap.appendChild(titleEl);
-        titleWrap.appendChild(keyEl);
-
-        const statusInfo = getStatusInfo(listing.status);
-        const badgeEl = document.createElement("span");
-        badgeEl.className = "status-badge " + statusInfo.className;
-        badgeEl.textContent = statusInfo.label;
-
-        topRow.appendChild(titleWrap);
-        topRow.appendChild(badgeEl);
-        li.appendChild(topRow);
-
-        // Reviewer note if present
-        if (listing.review_note && String(listing.review_note).trim() !== "") {
-          const noteBox = document.createElement("div");
-          noteBox.className = "review-note-box";
-
-          const noteLabel = document.createElement("span");
-          noteLabel.className = "review-note-label";
-          noteLabel.textContent = STRINGS.reviewNoteLabel;
-
-          const noteText = document.createElement("p");
-          noteText.className = "review-note-text";
-          noteText.textContent = listing.review_note;
-
-          noteBox.appendChild(noteLabel);
-          noteBox.appendChild(noteText);
-          li.appendChild(noteBox);
-        }
-
-        // Inline withdraw confirmation slot (hidden until requested)
-        const confirmSlot = document.createElement("div");
-        confirmSlot.className = "withdraw-confirm-panel hidden";
-        confirmSlot.setAttribute("role", "region");
-        confirmSlot.setAttribute("aria-label", STRINGS.withdrawAction);
-
-        const confirmPrompt = document.createElement("p");
-        confirmPrompt.className = "withdraw-confirm-text";
-        confirmPrompt.textContent = STRINGS.withdrawConfirmPrompt;
-
-        const confirmActions = document.createElement("div");
-        confirmActions.className = "button-group";
-
-        const confirmYesBtn = document.createElement("button");
-        confirmYesBtn.type = "button";
-        confirmYesBtn.className = "btn btn-primary btn-sm";
-        confirmYesBtn.textContent = STRINGS.withdrawConfirmYes;
-
-        const confirmNoBtn = document.createElement("button");
-        confirmNoBtn.type = "button";
-        confirmNoBtn.className = "btn btn-secondary btn-sm";
-        confirmNoBtn.textContent = STRINGS.withdrawConfirmNo;
-
-        confirmActions.appendChild(confirmYesBtn);
-        confirmActions.appendChild(confirmNoBtn);
-        confirmSlot.appendChild(confirmPrompt);
-        confirmSlot.appendChild(confirmActions);
-        li.appendChild(confirmSlot);
-
-        // Footer row: timestamp + Edit / Withdraw buttons
-        const footerRow = document.createElement("div");
-        footerRow.className = "listing-footer";
-
-        const updatedEl = document.createElement("span");
-        updatedEl.className = "listing-updated";
-        updatedEl.textContent = listing.updated_at
-          ? STRINGS.lastUpdatedPrefix + formatTimestamp(listing.updated_at)
-          : "";
-
-        const actionGroup = document.createElement("div");
-        actionGroup.className = "button-group";
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "btn btn-secondary btn-sm";
-        editBtn.textContent = STRINGS.editAction;
-        editBtn.addEventListener("click", function () {
-          openEditorForEdit(listing);
-        });
-        actionGroup.appendChild(editBtn);
-
-        if (listing.status !== "withdrawn") {
-          const withdrawBtn = document.createElement("button");
-          withdrawBtn.type = "button";
-          withdrawBtn.className = "btn btn-danger-outline btn-sm";
-          withdrawBtn.textContent = STRINGS.withdrawAction;
-
-          withdrawBtn.addEventListener("click", function () {
-            confirmSlot.classList.remove("hidden");
-            confirmNoBtn.focus();
-          });
-
-          confirmNoBtn.addEventListener("click", function () {
-            confirmSlot.classList.add("hidden");
-            withdrawBtn.focus();
-          });
-
-          confirmYesBtn.addEventListener("click", async function () {
-            confirmYesBtn.disabled = true;
-            confirmNoBtn.disabled = true;
-            confirmYesBtn.textContent = STRINGS.withdrawingProgress;
-            await withdrawListing(listing.id);
-          });
-
-          actionGroup.appendChild(withdrawBtn);
-        }
-
-        footerRow.appendChild(updatedEl);
-        footerRow.appendChild(actionGroup);
-        li.appendChild(footerRow);
-
-        dom.listingsList.appendChild(li);
+      loginSection.classList.add("hidden");
+      sessionBar.classList.remove("hidden");
+      providerBadge.textContent = formatStr(STRINGS.providerBadgeFormat, {
+        name: state.provider.display_name || "",
+        slug: state.provider.slug || ""
       });
-    }
+      applyAvatarElement(
+        headerLogoImg,
+        headerLogoFallback,
+        state.provider.logo,
+        state.provider.display_name
+      );
 
-    async function withdrawListing(listingId) {
-      hideGlobalBanner();
-      try {
-        const response = await supabaseFetch(
-          "/rest/v1/listings?id=eq." + encodeURIComponent(listingId),
-          {
-            method: "PATCH",
-            headers: {
-              "Content-Type": "application/json",
-              "Prefer": "return=representation"
-            },
-            body: JSON.stringify({
-              status: "withdrawn",
-              updated_at: new Date().toISOString()
-            })
-          }
-        );
-
-        if (!response.ok) {
-          const msg = await parseSafeErrorMessage(response);
-          showGlobalBanner(STRINGS.serverErrorTitle, msg, "error");
-          return;
-        }
-
-        showGlobalBanner(STRINGS.withdrawSuccessTitle, STRINGS.withdrawSuccessBody, "success");
-        await fetchAndRenderListings();
-      } catch (err) {
-        if (err.code !== "UNAUTHORIZED") {
-          showGlobalBanner(STRINGS.networkErrorTitle, err.message || STRINGS.networkErrorBody, "error");
-        }
+      if (state.activeView === "profile") {
+        dashboardSection.classList.add("hidden");
+        profileSection.classList.remove("hidden");
+        headerProfileBtn.classList.add("hidden");
+        headerListingsBtn.classList.remove("hidden");
+        renderProfileCurrent();
+        renderProfileChanges();
+      } else {
+        profileSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        headerProfileBtn.classList.remove("hidden");
+        headerListingsBtn.classList.add("hidden");
+        renderListings();
       }
     }
 
-    /**
-     * =========================================================================
-     * 8. CREATE & EDIT EDITOR VIEW
-     * =========================================================================
-     */
-    function buildExampleManifest(providerSlug, displayName) {
-      return {
+    function statusLabelFor(status) {
+      switch (status) {
+        case "pending":
+          return { text: STRINGS.statusPending, className: "status-pending" };
+        case "approved":
+          return { text: STRINGS.statusApproved, className: "status-approved" };
+        case "rejected":
+          return { text: STRINGS.statusRejected, className: "status-rejected" };
+        case "withdrawn":
+          return { text: STRINGS.statusWithdrawn, className: "status-withdrawn" };
+        default:
+          return { text: String(status || ""), className: "status-withdrawn" };
+      }
+    }
+
+    function renderListings() {
+      const tbody = document.getElementById("listingsBody");
+      const emptyMsg = document.getElementById("emptyListingsMsg");
+      tbody.textContent = "";
+
+      if (!Array.isArray(state.listings) || state.listings.length === 0) {
+        emptyMsg.classList.remove("hidden");
+        return;
+      }
+      emptyMsg.classList.add("hidden");
+
+      for (const item of state.listings) {
+        const tr = document.createElement("tr");
+
+        const nameTd = document.createElement("td");
+        const channelName =
+          item && item.data && item.data.channel && typeof item.data.channel.name === "string"
+            ? item.data.channel.name
+            : item.channel_key || "";
+        nameTd.textContent = channelName;
+
+        if (item.status === "rejected" && item.review_note) {
+          const noteDiv = document.createElement("div");
+          noteDiv.className = "review-note";
+          noteDiv.textContent = STRINGS.reviewNotePrefix + String(item.review_note);
+          nameTd.appendChild(noteDiv);
+        }
+
+        const keyTd = document.createElement("td");
+        keyTd.textContent = item.channel_key || "";
+
+        const statusTd = document.createElement("td");
+        const pill = document.createElement("span");
+        const st = statusLabelFor(item.status);
+        pill.className = `status-pill ${st.className}`;
+        pill.textContent = st.text;
+        statusTd.appendChild(pill);
+
+        const updatedTd = document.createElement("td");
+        updatedTd.textContent = item.updated_at ? new Date(item.updated_at).toLocaleString() : "";
+
+        const actionsTd = document.createElement("td");
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "row-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "secondary";
+        editBtn.textContent = STRINGS.editBtn;
+        editBtn.addEventListener("click", () => openEditorForExisting(item));
+        actionsWrap.appendChild(editBtn);
+
+        if (item.status !== "withdrawn") {
+          const withdrawBtn = document.createElement("button");
+          withdrawBtn.type = "button";
+          withdrawBtn.className = "danger";
+          withdrawBtn.textContent = STRINGS.withdrawBtn;
+          withdrawBtn.addEventListener("click", () => promptWithdraw(item));
+          actionsWrap.appendChild(withdrawBtn);
+        }
+
+        actionsTd.appendChild(actionsWrap);
+
+        tr.appendChild(nameTd);
+        tr.appendChild(keyTd);
+        tr.appendChild(statusTd);
+        tr.appendChild(updatedTd);
+        tr.appendChild(actionsTd);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderProfileCurrent() {
+      const p = state.provider;
+      if (!p) return;
+      const imgEl = document.getElementById("currentProfileLogoImg");
+      const fallbackEl = document.getElementById("currentProfileLogoFallback");
+      const nameEl = document.getElementById("currentProfileName");
+      const metaEl = document.getElementById("currentProfileMeta");
+
+      nameEl.textContent = p.display_name || p.slug || "";
+      const parts = [];
+      if (p.slug) parts.push(`${STRINGS.currentProfileSlugPrefix}${p.slug}`);
+      if (p.kind) parts.push(`${STRINGS.currentProfileKindPrefix}${p.kind}`);
+      if (!validateProfileLogo(p.logo).ok) parts.push(STRINGS.noLogoSet);
+      metaEl.textContent = parts.join(" · ");
+
+      applyAvatarElement(imgEl, fallbackEl, p.logo, p.display_name);
+    }
+
+    function renderProfileChanges() {
+      const listEl = document.getElementById("profileChangesList");
+      const emptyEl = document.getElementById("noProfileChangesMsg");
+      listEl.textContent = "";
+
+      const visibleChanges = (state.profileChanges || []).filter((row) => row && row.status !== "approved");
+      if (visibleChanges.length === 0) {
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+      emptyEl.classList.add("hidden");
+
+      for (const row of visibleChanges) {
+        const li = document.createElement("li");
+        li.className = "change-item";
+
+        const mainDiv = document.createElement("div");
+        mainDiv.className = "change-item-main";
+
+        if (validateProfileLogo(row.logo).ok) {
+          const thumb = document.createElement("img");
+          thumb.className = "change-thumb";
+          thumb.src = row.logo;
+          thumb.alt = row.display_name || "";
+          mainDiv.appendChild(thumb);
+        }
+
+        const detailsDiv = document.createElement("div");
+        if (typeof row.display_name === "string" && row.display_name.trim() !== "") {
+          const nameP = document.createElement("div");
+          nameP.textContent = STRINGS.profileChangeNameLabel + row.display_name;
+          detailsDiv.appendChild(nameP);
+        }
+        if (validateProfileLogo(row.logo).ok) {
+          const logoP = document.createElement("div");
+          logoP.className = "hint";
+          logoP.textContent = STRINGS.profileChangeLogoIncluded;
+          detailsDiv.appendChild(logoP);
+        }
+        if (row.created_at) {
+          const timeP = document.createElement("div");
+          timeP.className = "hint";
+          timeP.textContent = new Date(row.created_at).toLocaleString();
+          detailsDiv.appendChild(timeP);
+        }
+        if (row.status === "rejected" && row.review_note) {
+          const noteDiv = document.createElement("div");
+          noteDiv.className = "review-note";
+          noteDiv.textContent = STRINGS.reviewNotePrefix + String(row.review_note);
+          detailsDiv.appendChild(noteDiv);
+        }
+
+        mainDiv.appendChild(detailsDiv);
+
+        const pill = document.createElement("span");
+        if (row.status === "rejected") {
+          pill.className = "status-pill status-rejected";
+          pill.textContent = STRINGS.profileChangeStatusRejected;
+        } else {
+          pill.className = "status-pill status-pending";
+          pill.textContent = STRINGS.profileChangeStatusPending;
+        }
+
+        li.appendChild(mainDiv);
+        li.appendChild(pill);
+        listEl.appendChild(li);
+      }
+    }
+
+    function clearLogoPreview() {
+      state.pendingLogoDataUri = null;
+      const previewWrap = document.getElementById("profileLogoPreviewWrap");
+      const previewImg = document.getElementById("profileLogoPreviewImg");
+      const previewMeta = document.getElementById("profileLogoPreviewMeta");
+      const fileInput = document.getElementById("profileLogoInput");
+      previewWrap.hidden = true;
+      previewImg.removeAttribute("src");
+      previewImg.alt = "";
+      previewMeta.textContent = "";
+      if (fileInput) fileInput.value = "";
+    }
+
+    function setLogoPreview(dataUri, width, height, mimeType) {
+      state.pendingLogoDataUri = dataUri;
+      const previewWrap = document.getElementById("profileLogoPreviewWrap");
+      const previewImg = document.getElementById("profileLogoPreviewImg");
+      const previewMeta = document.getElementById("profileLogoPreviewMeta");
+      previewImg.src = dataUri;
+      previewImg.alt = STRINGS.profileLogoPreviewTitle;
+      previewMeta.textContent = `${width}×${height} px · ${mimeType} · ${dataUri.length} chars`;
+      previewWrap.hidden = false;
+    }
+
+    function renderCanvasDataUri(img, maxSide, mimeType, quality) {
+      const longest = Math.max(img.naturalWidth || 1, img.naturalHeight || 1);
+      const scale = Math.min(1, maxSide / longest);
+      const targetW = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+      const targetH = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+
+      const uri =
+        typeof quality === "number"
+          ? canvas.toDataURL(mimeType, quality)
+          : canvas.toDataURL(mimeType);
+      return { uri, width: targetW, height: targetH, mimeType };
+    }
+
+    function processLogoFileToDataUri(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !/^image\/(png|webp|jpeg)$/i.test(file.type)) {
+          reject(new Error(STRINGS.profileLogoFileType));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error(STRINGS.profileLogoFileRead));
+        reader.onload = () => {
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
+            const sizesToTry = [256, 192];
+            for (const maxSide of sizesToTry) {
+              const candidates = [];
+              const pngRes = renderCanvasDataUri(img, maxSide, "image/png");
+              if (pngRes && validateProfileLogo(pngRes.uri).ok) {
+                candidates.push(pngRes);
+              }
+              const webpRes = renderCanvasDataUri(img, maxSide, "image/webp", 0.9);
+              if (webpRes && webpRes.uri.startsWith("data:image/webp") && validateProfileLogo(webpRes.uri).ok) {
+                candidates.push(webpRes);
+              }
+              if (candidates.length > 0) {
+                candidates.sort((a, b) => a.uri.length - b.uri.length);
+                resolve(candidates[0]);
+                return;
+              }
+            }
+            reject(new Error(STRINGS.profileLogoTooLarge));
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error(STRINGS.profileLogoDecodeError));
+          };
+          img.src = objectUrl;
+        };
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function fetchProviderRecord(uid) {
+      const query = `/rest/v1/providers?select=display_name,logo,kind,slug&id=eq.${encodeURIComponent(uid)}`;
+      const res = await apiRequest(query, { method: "GET" });
+      if (!res.ok) {
+        throw new Error(STRINGS.providerNotFoundOrInactive);
+      }
+      const rows = await res.json();
+      if (!Array.isArray(rows) || rows.length === 0) {
+        return null;
+      }
+      return rows[0];
+    }
+
+    async function fetchProfileChanges() {
+      const query =
+        "/rest/v1/provider_profile_changes?select=id,display_name,logo,status,review_note,created_at&order=created_at.desc";
+      const res = await apiRequest(query, { method: "GET" });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.message || `HTTP ${res.status}`);
+      }
+      const rows = await res.json();
+      state.profileChanges = Array.isArray(rows) ? rows : [];
+      renderProfileChanges();
+    }
+
+    async function loadProfileSection() {
+      const uid = state.session && state.session.user ? state.session.user.id : "";
+      const feedbackEl = document.getElementById("profileFeedback");
+      setLiveMessage(feedbackEl, STRINGS.loadingProfile, "info");
+      try {
+        if (uid) {
+          const providerRow = await fetchProviderRecord(uid);
+          if (!providerRow) {
+            setLiveMessage(document.getElementById("loginFeedback"), STRINGS.providerNotFoundOrInactive, "error");
+            await signOut(false);
+            return;
+          }
+          state.provider = providerRow;
+          document.getElementById("profileDisplayNameInput").value = providerRow.display_name || "";
+        }
+        renderProfileCurrent();
+        await fetchProfileChanges();
+        setLiveMessage(feedbackEl, "", "info");
+      } catch (err) {
+        setLiveMessage(feedbackEl, err && err.message ? err.message : STRINGS.networkError, "error");
+      }
+    }
+
+    async function loadListings() {
+      const feedbackEl = document.getElementById("dashboardFeedback");
+      setLiveMessage(feedbackEl, STRINGS.loadingListings, "info");
+      try {
+        const res = await apiRequest("/rest/v1/listings?select=*&order=updated_at.desc", {
+          method: "GET"
+        });
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.message || `HTTP ${res.status}`);
+        }
+        const rows = await res.json();
+        state.listings = Array.isArray(rows) ? rows : [];
+        renderListings();
+        setLiveMessage(feedbackEl, "", "info");
+      } catch (err) {
+        setLiveMessage(feedbackEl, err && err.message ? err.message : STRINGS.networkError, "error");
+      }
+    }
+
+    function openEditorForNew() {
+      state.editingId = null;
+      document.getElementById("editorHeading").textContent = STRINGS.createHeading;
+      document.getElementById("turbotvFileInput").value = "";
+      const slug = state.provider ? state.provider.slug : "provider";
+      const sample = {
+        format: "turbotv",
         version: 0,
-        id: "example-news",
-        name: "Example News 24",
-        description: "Live 24/7 international news coverage and daily briefings.",
-        country: "US",
-        categories: ["news"],
-        languages: ["en"],
-        logo: "https://example.com/assets/example-news-logo.png",
-        provider: {
-          id: providerSlug,
-          name: displayName || providerSlug
+        id: "example-channel",
+        updated: new Date().toISOString(),
+        channel: {
+          name: "Example Channel",
+          description: "Sample channel manifest.",
+          country: "US",
+          languages: ["en"],
+          category: "general"
         },
-        license: {
-          regions: ["US", "CA", "GB"]
+        provider: {
+          id: slug,
+          name: state.provider && state.provider.display_name ? state.provider.display_name : slug,
+          website: "https://example.com"
         },
         source: {
           type: "hls",
-          url: "https://example.com/streams/example-news/master.m3u8"
+          url: "https://example.com/stream/master.m3u8"
+        },
+        license: {
+          holder: state.provider && state.provider.display_name ? state.provider.display_name : slug,
+          terms_url: "https://example.com/terms",
+          regions: ["*"]
         }
       };
+      document.getElementById("manifestTextarea").value = JSON.stringify(sample, null, 2);
+      setLiveMessage(document.getElementById("editorFeedback"), "", "info");
+      document.getElementById("editorCard").classList.remove("hidden");
     }
 
-    function openEditorForCreate() {
-      state.editingListing = null;
-      hideGlobalBanner();
-      hideEditorError();
-
-      dom.editorHeading.textContent = STRINGS.createHeading;
-      dom.editorSubtitle.textContent = STRINGS.createSubtitle;
-      dom.editorSubmitBtn.textContent = STRINGS.submitCreateButton;
-
-      dom.readonlyKeyGroup.classList.add("hidden");
-      dom.readonlyChannelKey.value = "";
-      dom.turbotvFileInput.value = "";
-      dom.turbotvJsonInput.value = "";
-
-      switchView("editor");
-      dom.turbotvJsonInput.focus();
+    function openEditorForExisting(item) {
+      state.editingId = item.id;
+      document.getElementById("editorHeading").textContent = STRINGS.editHeading;
+      document.getElementById("turbotvFileInput").value = "";
+      document.getElementById("manifestTextarea").value = JSON.stringify(item.data || {}, null, 2);
+      setLiveMessage(document.getElementById("editorFeedback"), "", "info");
+      document.getElementById("editorCard").classList.remove("hidden");
     }
 
-    function openEditorForEdit(listing) {
-      state.editingListing = listing;
-      hideGlobalBanner();
-      hideEditorError();
-
-      dom.editorHeading.textContent = STRINGS.editHeading;
-      dom.editorSubtitle.textContent = STRINGS.editSubtitle;
-      dom.editorSubmitBtn.textContent = STRINGS.submitEditButton;
-
-      dom.readonlyKeyGroup.classList.remove("hidden");
-      dom.readonlyChannelKey.value = listing.channel_key || "";
-      dom.turbotvFileInput.value = "";
-      dom.turbotvJsonInput.value = JSON.stringify(listing.data || {}, null, 2);
-
-      switchView("editor");
-      dom.turbotvJsonInput.focus();
+    function closeEditor() {
+      state.editingId = null;
+      document.getElementById("editorCard").classList.add("hidden");
+      setLiveMessage(document.getElementById("editorFeedback"), "", "info");
     }
 
-    function handleFileUpload(event) {
-      hideEditorError();
-      const files = event.target.files;
-      if (!files || files.length === 0) return;
+    function promptWithdraw(item) {
+      state.pendingWithdraw = item;
+      const channelName =
+        item && item.data && item.data.channel && typeof item.data.channel.name === "string"
+          ? item.data.channel.name
+          : item.channel_key || "";
+      document.getElementById("withdrawConfirmText").textContent = formatStr(STRINGS.withdrawConfirmText, {
+        name: channelName,
+        key: item.channel_key || ""
+      });
+      document.getElementById("withdrawConfirmBox").classList.remove("hidden");
+    }
 
-      const file = files[0];
-      if (file.size > CONFIG.MAX_FILE_BYTES) {
-        showEditorError(STRINGS.fileTooLargeTitle, STRINGS.fileTooLargeBody);
-        dom.turbotvFileInput.value = "";
+    function hideWithdrawConfirm() {
+      state.pendingWithdraw = null;
+      document.getElementById("withdrawConfirmBox").classList.add("hidden");
+    }
+
+    async function performWithdraw() {
+      const item = state.pendingWithdraw;
+      if (!item) return;
+      const feedbackEl = document.getElementById("dashboardFeedback");
+      setLiveMessage(feedbackEl, STRINGS.withdrawingListing, "info");
+      try {
+        const res = await apiRequest(`/rest/v1/listings?id=eq.${encodeURIComponent(item.id)}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify({
+            status: "withdrawn",
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.message || `HTTP ${res.status}`);
+        }
+        hideWithdrawConfirm();
+        await loadListings();
+        setLiveMessage(feedbackEl, STRINGS.listingWithdrawn, "ok");
+      } catch (err) {
+        setLiveMessage(feedbackEl, err && err.message ? err.message : STRINGS.networkError, "error");
+      }
+    }
+
+    async function signOut(showSignedOutMsg = true) {
+      const token = state.session ? state.session.access_token : null;
+      clearAllSessionState();
+      renderView();
+      if (token) {
+        try {
+          await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${token}`
+            }
+          });
+        } catch {
+          // Ignore logout network error after clearing local session
+        }
+      }
+      if (showSignedOutMsg) {
+        setLiveMessage(document.getElementById("loginFeedback"), STRINGS.signedOut, "info");
+      }
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      const loginFeedback = document.getElementById("loginFeedback");
+      const rawId = document.getElementById("providerIdInput").value.trim();
+      const accessKey = document.getElementById("accessKeyInput").value;
+
+      if (!rawId || !accessKey) {
+        setLiveMessage(loginFeedback, STRINGS.missingCredentials, "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      submitBtn.disabled = true;
+      setLiveMessage(loginFeedback, STRINGS.signingIn, "info");
+
+      try {
+        const email = `${rawId}${AUTH_EMAIL_DOMAIN}`;
+        const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({ email, password: accessKey })
+        });
+
+        if (!authRes.ok) {
+          setLiveMessage(loginFeedback, STRINGS.invalidCredentials, "error");
+          return;
+        }
+
+        const authData = await authRes.json();
+        saveSession(authData);
+
+        const uid = authData.user && authData.user.id ? authData.user.id : "";
+        const providerRow = uid ? await fetchProviderRecord(uid) : null;
+        if (!providerRow) {
+          await signOut(false);
+          setLiveMessage(loginFeedback, STRINGS.providerNotFoundOrInactive, "error");
+          return;
+        }
+
+        state.provider = providerRow;
+        state.activeView = "listings";
+        document.getElementById("accessKeyInput").value = "";
+        setLiveMessage(loginFeedback, "", "info");
+        renderView();
+        await loadListings();
+      } catch (err) {
+        clearAllSessionState();
+        renderView();
+        setLiveMessage(loginFeedback, err && err.message ? err.message : STRINGS.networkError, "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    function handleFileChange(event) {
+      const editorFeedback = document.getElementById("editorFeedback");
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (file.size > MAX_TURBOTV_BYTES) {
+        setLiveMessage(editorFeedback, STRINGS.fileTooLarge, "error");
+        event.target.value = "";
         return;
       }
 
       const reader = new FileReader();
-      reader.onload = function (loadEvent) {
-        const text = loadEvent.target && typeof loadEvent.target.result === "string"
-          ? loadEvent.target.result
-          : "";
-        dom.turbotvJsonInput.value = text;
+      reader.onload = () => {
+        const text = typeof reader.result === "string" ? reader.result : "";
+        document.getElementById("manifestTextarea").value = text;
+        const result = validateTurboTv(text, state.provider ? state.provider.slug : "");
+        if (result.ok) {
+          setLiveMessage(editorFeedback, STRINGS.manifestValid, "ok");
+        } else {
+          setLiveMessage(editorFeedback, result.errors.join("\n"), "error");
+        }
       };
-      reader.onerror = function () {
-        showEditorError(STRINGS.fileReadErrorTitle, STRINGS.fileReadErrorBody);
+      reader.onerror = () => {
+        setLiveMessage(editorFeedback, STRINGS.fileReadError, "error");
       };
-      reader.readAsText(file, "UTF-8");
+      reader.readAsText(file);
     }
 
-    async function handleEditorSubmit(event) {
+    function handleValidateClick() {
+      const rawText = document.getElementById("manifestTextarea").value;
+      const editorFeedback = document.getElementById("editorFeedback");
+      const result = validateTurboTv(rawText, state.provider ? state.provider.slug : "");
+      if (result.ok) {
+        setLiveMessage(editorFeedback, STRINGS.manifestValid, "ok");
+      } else {
+        setLiveMessage(editorFeedback, result.errors.join("\n"), "error");
+      }
+    }
+
+    async function handleListingSubmit(event) {
       event.preventDefault();
-      hideEditorError();
-      hideGlobalBanner();
+      const editorFeedback = document.getElementById("editorFeedback");
+      const dashboardFeedback = document.getElementById("dashboardFeedback");
+      const rawText = document.getElementById("manifestTextarea").value;
 
-      if (!state.provider || !state.session || !state.session.user) {
-        handleSessionExpired();
+      if (new TextEncoder().encode(rawText).length > MAX_TURBOTV_BYTES) {
+        setLiveMessage(editorFeedback, STRINGS.fileTooLarge, "error");
         return;
       }
 
-      const rawJson = dom.turbotvJsonInput.value;
-      const isEdit = Boolean(state.editingListing);
-      const validation = validateTurboTvManifest(rawJson, {
-        expectedProviderSlug: state.provider.slug,
-        lockedChannelKey: isEdit ? state.editingListing.channel_key : null
-      });
-
-      if (!validation.valid) {
-        showEditorError(STRINGS.validationErrorTitle, validation.error);
+      const validation = validateTurboTv(rawText, state.provider ? state.provider.slug : "");
+      if (!validation.ok) {
+        setLiveMessage(editorFeedback, validation.errors.join("\n"), "error");
         return;
       }
 
-      dom.editorSubmitBtn.disabled = true;
-      dom.editorSubmitBtn.textContent = STRINGS.submittingButton;
+      const doc = validation.data;
+      const saveBtn = document.getElementById("saveListingBtn");
+      saveBtn.disabled = true;
 
       try {
-        let response;
-        if (!isEdit) {
-          // CREATE: POST /rest/v1/listings
-          response = await supabaseFetch("/rest/v1/listings", {
+        if (state.editingId) {
+          setLiveMessage(editorFeedback, STRINGS.updatingListing, "info");
+          const res = await apiRequest(`/rest/v1/listings?id=eq.${encodeURIComponent(state.editingId)}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              Prefer: "return=representation"
+            },
+            body: JSON.stringify({
+              data: doc,
+              updated_at: new Date().toISOString()
+            })
+          });
+          if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            throw new Error(errBody.message || `HTTP ${res.status}`);
+          }
+          closeEditor();
+          await loadListings();
+          setLiveMessage(dashboardFeedback, STRINGS.listingUpdated, "ok");
+        } else {
+          setLiveMessage(editorFeedback, STRINGS.creatingListing, "info");
+          const uid = state.session && state.session.user ? state.session.user.id : "";
+          const channelKey = `${doc.provider.id}/${doc.id}`;
+          const res = await apiRequest("/rest/v1/listings", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Prefer": "return=representation"
+              Prefer: "return=representation"
             },
             body: JSON.stringify({
-              provider_id: state.session.user.id,
-              channel_key: validation.channelKey,
-              data: validation.data,
+              provider_id: uid,
+              channel_key: channelKey,
+              data: doc,
               status: "pending"
             })
           });
-        } else {
-          // EDIT: PATCH /rest/v1/listings?id=eq.ID (channel_key is immutable)
-          response = await supabaseFetch(
-            "/rest/v1/listings?id=eq." + encodeURIComponent(state.editingListing.id),
-            {
-              method: "PATCH",
-              headers: {
-                "Content-Type": "application/json",
-                "Prefer": "return=representation"
-              },
-              body: JSON.stringify({
-                data: validation.data,
-                status: "pending",
-                updated_at: new Date().toISOString()
-              })
-            }
-          );
+          if (res.status === 409) {
+            setLiveMessage(editorFeedback, STRINGS.duplicateChannelKey, "error");
+            return;
+          }
+          if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            throw new Error(errBody.message || `HTTP ${res.status}`);
+          }
+          closeEditor();
+          await loadListings();
+          setLiveMessage(dashboardFeedback, STRINGS.listingCreated, "ok");
         }
-
-        if (response.status === 409) {
-          showEditorError(STRINGS.duplicateKeyTitle, STRINGS.duplicateKeyBody);
-          return;
-        }
-
-        if (!response.ok) {
-          const msg = await parseSafeErrorMessage(response);
-          showEditorError(STRINGS.serverErrorTitle, msg);
-          return;
-        }
-
-        state.editingListing = null;
-        switchView("dashboard");
-        showGlobalBanner(
-          isEdit ? STRINGS.editSuccessTitle : STRINGS.createSuccessTitle,
-          isEdit ? STRINGS.editSuccessBody : STRINGS.createSuccessBody,
-          "success"
-        );
-        await fetchAndRenderListings();
       } catch (err) {
-        if (err.code !== "UNAUTHORIZED") {
-          showEditorError(STRINGS.networkErrorTitle, err.message || STRINGS.networkErrorBody);
-        }
+        setLiveMessage(editorFeedback, err && err.message ? err.message : STRINGS.networkError, "error");
       } finally {
-        dom.editorSubmitBtn.disabled = false;
-        dom.editorSubmitBtn.textContent = state.editingListing
-          ? STRINGS.submitEditButton
-          : STRINGS.submitCreateButton;
+        saveBtn.disabled = false;
       }
     }
 
-    /**
-     * =========================================================================
-     * 9. EVENT LISTENERS & BOOTSTRAP
-     * =========================================================================
-     */
-    async function handleLoginSubmit(event) {
+    async function handleProfileLogoChange(event) {
+      const formFeedback = document.getElementById("profileFormFeedback");
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        clearLogoPreview();
+        return;
+      }
+
+      try {
+        const processed = await processLogoFileToDataUri(file);
+        setLogoPreview(processed.uri, processed.width, processed.height, processed.mimeType);
+        setLiveMessage(formFeedback, "", "info");
+      } catch (err) {
+        clearLogoPreview();
+        setLiveMessage(formFeedback, err && err.message ? err.message : STRINGS.profileLogoFileRead, "error");
+      }
+    }
+
+    async function handleProfileEditSubmit(event) {
       event.preventDefault();
-      hideLoginError();
-      hideGlobalBanner();
+      const formFeedback = document.getElementById("profileFormFeedback");
+      const profileFeedback = document.getElementById("profileFeedback");
+      const nameInput = document.getElementById("profileDisplayNameInput");
 
-      const providerId = dom.providerIdInput.value.trim().toLowerCase();
-      const accessKey = dom.accessKeyInput.value;
-
-      if (!providerId || !accessKey) {
-        showLoginError(STRINGS.loginFailedTitle, STRINGS.loginMissingFields);
+      const nameCheck = validateProfileName(nameInput.value);
+      if (!nameCheck.ok) {
+        setLiveMessage(formFeedback, nameCheck.error, "error");
         return;
       }
 
-      if (!/^[a-z0-9-]+$/.test(providerId)) {
-        showLoginError(STRINGS.loginFailedTitle, STRINGS.loginInvalidFormat);
+      const currentName = state.provider && typeof state.provider.display_name === "string"
+        ? state.provider.display_name.trim()
+        : "";
+      const nameChanged = nameCheck.value !== currentName;
+
+      let logoToSend = null;
+      if (state.pendingLogoDataUri) {
+        const logoCheck = validateProfileLogo(state.pendingLogoDataUri);
+        if (!logoCheck.ok) {
+          setLiveMessage(formFeedback, logoCheck.error, "error");
+          return;
+        }
+        logoToSend = state.pendingLogoDataUri;
+      }
+
+      if (!nameChanged && !logoToSend) {
+        setLiveMessage(formFeedback, STRINGS.profileNothingChanged, "error");
         return;
       }
 
-      dom.loginSubmitBtn.disabled = true;
-      dom.loginSubmitBtn.textContent = STRINGS.signingInButton;
+      const uid = state.session && state.session.user ? state.session.user.id : "";
+      const payload = { provider_id: uid };
+      if (nameChanged) {
+        payload.display_name = nameCheck.value;
+      }
+      if (logoToSend) {
+        payload.logo = logoToSend;
+      }
+
+      const submitBtn = document.getElementById("submitProfileChangeBtn");
+      submitBtn.disabled = true;
+      setLiveMessage(formFeedback, STRINGS.submittingProfileChange, "info");
 
       try {
-        await signInWithProviderId(providerId, accessKey);
-        // Clear password input immediately after successful authentication
-        dom.accessKeyInput.value = "";
-        renderAuthenticatedHeader();
-        switchView("dashboard");
-        await fetchAndRenderListings();
+        const res = await apiRequest("/rest/v1/provider_profile_changes", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          const rawMsg = typeof errBody.message === "string" ? errBody.message : "";
+          const lowerMsg = rawMsg.toLowerCase();
+          if (
+            lowerMsg.includes("pending") ||
+            lowerMsg.includes("limit") ||
+            lowerMsg.includes("3") ||
+            lowerMsg.includes("maximum") ||
+            lowerMsg.includes("too many")
+          ) {
+            setLiveMessage(formFeedback, STRINGS.profileTooManyPending, "error");
+            return;
+          }
+          throw new Error(rawMsg || `HTTP ${res.status}`);
+        }
+
+        clearLogoPreview();
+        setLiveMessage(formFeedback, "", "info");
+        await loadProfileSection();
+        setLiveMessage(profileFeedback, STRINGS.profileChangeSubmitted, "ok");
       } catch (err) {
-        const title = err.code === "PROVIDER_INACTIVE" || err.code === "PROVIDER_MISSING"
-          ? STRINGS.providerInactiveTitle
-          : err.code === "NETWORK_ERROR"
-            ? STRINGS.networkErrorTitle
-            : STRINGS.loginFailedTitle;
-        showLoginError(title, err.message || STRINGS.serverErrorFallback);
+        setLiveMessage(formFeedback, err && err.message ? err.message : STRINGS.networkError, "error");
       } finally {
-        dom.loginSubmitBtn.disabled = false;
-        dom.loginSubmitBtn.textContent = STRINGS.signInButton;
+        submitBtn.disabled = false;
       }
     }
 
-    async function restoreExistingSession() {
-      const saved = loadSessionFromStorage();
-      if (!saved) {
-        switchView("login");
-        return;
-      }
-
-      state.session = saved;
-      scheduleTokenRefresh();
-
-      try {
-        const providerRes = await supabaseFetch(
-          "/rest/v1/providers?select=slug,display_name,kind,active&id=eq." + encodeURIComponent(saved.user.id),
-          { method: "GET" }
-        );
-
-        if (!providerRes.ok) {
-          await performSignOut(true);
-          return;
-        }
-
-        const rows = await providerRes.json();
-        if (!Array.isArray(rows) || rows.length === 0 || rows[0].active !== true) {
-          await performSignOut(true);
-          showLoginError(STRINGS.providerInactiveTitle, STRINGS.providerInactive);
-          return;
-        }
-
-        state.provider = rows[0];
-        renderAuthenticatedHeader();
-        switchView("dashboard");
-        await fetchAndRenderListings();
-      } catch (_err) {
-        await performSignOut(true);
-      }
+    async function openProfileView() {
+      state.activeView = "profile";
+      closeEditor();
+      hideWithdrawConfirm();
+      renderView();
+      await loadProfileSection();
     }
 
-    function initApp() {
+    async function openListingsView() {
+      state.activeView = "listings";
+      clearLogoPreview();
+      setLiveMessage(document.getElementById("profileFormFeedback"), "", "info");
+      renderView();
+      await loadListings();
+    }
+
+    function bindEvents() {
+      document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
+      document.getElementById("logoutBtn").addEventListener("click", () => signOut(true));
+      document.getElementById("headerProfileBtn").addEventListener("click", openProfileView);
+      document.getElementById("openProfileFromDashBtn").addEventListener("click", openProfileView);
+      document.getElementById("headerListingsBtn").addEventListener("click", openListingsView);
+      document.getElementById("backToListingsBtn").addEventListener("click", openListingsView);
+      document.getElementById("refreshProfileBtn").addEventListener("click", loadProfileSection);
+      document.getElementById("profileLogoInput").addEventListener("change", handleProfileLogoChange);
+      document.getElementById("clearProfileLogoBtn").addEventListener("click", () => {
+        clearLogoPreview();
+        setLiveMessage(document.getElementById("profileFormFeedback"), "", "info");
+      });
+      document.getElementById("profileEditForm").addEventListener("submit", handleProfileEditSubmit);
+      document.getElementById("refreshBtn").addEventListener("click", loadListings);
+      document.getElementById("newListingBtn").addEventListener("click", openEditorForNew);
+      document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+      document.getElementById("turbotvFileInput").addEventListener("change", handleFileChange);
+      document.getElementById("validateOnlyBtn").addEventListener("click", handleValidateClick);
+      document.getElementById("listingForm").addEventListener("submit", handleListingSubmit);
+      document.getElementById("confirmWithdrawBtn").addEventListener("click", performWithdraw);
+      document.getElementById("cancelWithdrawBtn").addEventListener("click", hideWithdrawConfirm);
+    }
+
+    if (typeof window !== "undefined") {
+      window.validateTurboTv = validateTurboTv;
+      window.validateProfileName = validateProfileName;
+      window.validateProfileLogo = validateProfileLogo;
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
       applyStaticStrings();
+      bindEvents();
 
-      dom.loginForm.addEventListener("submit", handleLoginSubmit);
-      dom.signOutBtn.addEventListener("click", function () {
-        performSignOut(false);
-      });
-
-      dom.refreshListingsBtn.addEventListener("click", function () {
-        hideGlobalBanner();
-        fetchAndRenderListings();
-      });
-      dom.newListingBtn.addEventListener("click", openEditorForCreate);
-      dom.emptyNewListingBtn.addEventListener("click", openEditorForCreate);
-
-      dom.editorBackBtn.addEventListener("click", function () {
-        state.editingListing = null;
-        hideEditorError();
-        switchView("dashboard");
-      });
-      dom.editorCancelBtn.addEventListener("click", function () {
-        state.editingListing = null;
-        hideEditorError();
-        switchView("dashboard");
-      });
-
-      dom.turbotvFileInput.addEventListener("change", handleFileUpload);
-      dom.loadTemplateBtn.addEventListener("click", function () {
-        hideEditorError();
-        const slug = state.provider ? state.provider.slug : "your-provider-id";
-        const name = state.provider ? state.provider.display_name : "Your Provider Name";
-        const template = buildExampleManifest(slug, name);
-        // Preserve existing id if editing so channel_key stays locked
-        if (state.editingListing && state.editingListing.data && state.editingListing.data.id) {
-          template.id = state.editingListing.data.id;
+      const existing = loadSession();
+      if (existing && existing.access_token) {
+        state.session = existing;
+        scheduleTokenRefresh();
+        try {
+          const uid = existing.user && existing.user.id ? existing.user.id : "";
+          const providerRow = uid ? await fetchProviderRecord(uid) : null;
+          if (!providerRow) {
+            await signOut(false);
+            setLiveMessage(document.getElementById("loginFeedback"), STRINGS.providerNotFoundOrInactive, "error");
+            return;
+          }
+          state.provider = providerRow;
+          state.activeView = "listings";
+          renderView();
+          await loadListings();
+        } catch {
+          renderView();
         }
-        dom.turbotvJsonInput.value = JSON.stringify(template, null, 2);
-        dom.turbotvJsonInput.focus();
-      });
-
-      dom.editorForm.addEventListener("submit", handleEditorSubmit);
-
-      restoreExistingSession();
-    }
-
-    document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        renderView();
+      }
+    });
   </script>
 </body>
 </html>
