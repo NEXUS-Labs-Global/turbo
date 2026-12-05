@@ -140,6 +140,10 @@ body.calm .drop{animation:none}
 .chn span{color:var(--muted);font-size:.85em}
 .prev{max-width:560px;margin-bottom:18px}
 .prev div{padding:3px 0}
+.stq{flex:1;min-width:200px;font:inherit;color:#fff;background:#000;border:2px solid #3a3a44;border-radius:12px;padding:12px 14px;min-height:52px}
+.stc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:0}
+.stl{display:flex;gap:14px;align-items:center;min-width:0}
+.stc .btn{padding:8px 18px;min-height:44px}
 .chl{display:flex;align-items:center;justify-content:center;flex:none;width:52px;height:52px;border-radius:10px;background:#16161b;border:1px solid var(--line);overflow:hidden;font-weight:800;font-size:1.3em;color:#fff}
 .chl img{width:100%;height:100%;object-fit:contain;padding:4px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:8px;border:2px solid #fff;vertical-align:middle}
@@ -160,6 +164,10 @@ button.pill{font:inherit;color:#fff;background:transparent;cursor:pointer;border
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 body.calm *,body.calm *::before,body.calm *::after{transition-duration:.01s!important;transition-delay:0s!important}
 body.calm .step.on{animation:none}
+    .nav { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-ic { width: 20px; height: 20px; flex: none; }
+    .vbadge { width: 18px; height: 18px; flex: none; margin-left: 6px; display: inline-block; vertical-align: middle; }
+    .prov { display: inline-flex; align-items: center; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -183,23 +191,8 @@ body.calm .step.on{animation:none}
 
     <section class="view" id="setup">
       <div class="setup">
-        <div class="progress" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
-        <div class="step on"><h2 data-i="st_acct"></h2><p data-i="st_acct_d"></p>
-          <div class="seg" role="group"><button id="mUp" aria-pressed="true" data-i="m_up"></button><button id="mIn" aria-pressed="false" data-i="m_in"></button></div>
-          <div class="social" hidden>
-            <button class="sbtn" data-prov="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span data-i="with_g"></span></button>
-            <button class="sbtn" data-prov="Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span data-i="with_a"></span></button>
-            <button class="sbtn" data-prov="Microsoft"><svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f35325" d="M1 1h10v10H1z"/><path fill="#81bc06" d="M12 1h10v10H12z"/><path fill="#05a6f0" d="M1 12h10v10H1z"/><path fill="#ffba08" d="M12 12h10v10H12z"/></svg><span data-i="with_m"></span></button>
-          </div>
-          <div class="or" hidden><span data-i="or"></span></div>
-          <label class="fld"><span data-i="f_email"></span><input id="fEmail" type="email" autocomplete="email" inputmode="email"></label>
-          <label class="fld" id="fUserWrap"><span data-i="f_user"></span><input id="fUser" type="text" autocomplete="username"></label>
-          <div class="fld"><label for="fPass" data-i="f_pass"></label><div class="pw"><input id="fPass" type="password" autocomplete="new-password"><button type="button" id="pwT" data-i="show"></button></div></div>
-          <p class="err ok" id="authOk" role="status" style="margin:0 0 8px"></p><p class="err" id="err" role="alert"></p>
-          <button class="btn" id="doAuth" style="width:100%" data-i="do_up"></button>
-          <div style="text-align:center"><button class="linkbtn" id="skip" data-i="skip"></button></div>
-        </div>
-        <div class="step"><h2 data-i="st_lang"></h2><p data-i="st_lang_d"></p><div class="grp" data-g="lang"></div></div>
+        <div class="progress" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="step on"><h2 data-i="st_lang"></h2><p data-i="st_lang_d"></p><div class="grp" data-g="lang"></div></div>
         <div class="step"><h2 data-i="st_acc"></h2><p data-i="st_acc_d"></p><div class="grp" data-g="accent"></div></div>
         <div class="step"><h2 data-i="st_size"></h2><p data-i="st_size_d"></p><div class="grp" data-g="size"></div></div>
         <div class="step"><h2 data-i="st_mot"></h2><p data-i="st_mot_d"></p>
@@ -217,20 +210,19 @@ body.calm .step.on{animation:none}
       <nav class="sidebar">
         <div class="logo" role="img" aria-label="TURBO"><svg viewBox="-32 -32 64 64" aria-hidden="true"><polygon points="-14,-23 14,-23 23,-14 23,14 14,23 -14,23 -23,14 -23,-14" fill="none" stroke="#fff" stroke-width="5.5" stroke-linejoin="miter"/><polygon points="-12,-11 4,-11 14,0 4,11 -12,11 -4,0" style="fill:var(--accent)"/></svg><img src="data:image/png;base64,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" width="803" height="155" alt=""></div>
         <i class="ind" id="ind" aria-hidden="true"></i>
-        <button class="nav" data-page="home" aria-current="page" data-i="nav_home"></button>
-        <button class="nav" data-page="projects" data-i="nav_projects"></button>
-        <button class="nav" data-page="files" data-i="nav_files"></button>
-        <button class="nav" data-page="settings" data-i="nav_settings"></button>
-        <button class="nav" data-page="about"><span data-i="nav_about"></span><i class="dot" id="aboutDot" hidden></i></button>
-        <button class="nav prof" id="profBtn" data-page="profile"><span class="av" id="avS" aria-hidden="true"></span><span class="pname" id="nameS"></span></button>
+        <button class="nav" data-page="home" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.7 10.7 12 3.7l9.3 7"/><path d="M5.3 10.5V20.4h13.4V10.5"/><path d="M9 20.4v-4a3 3 0 0 1 6 0v4"/></svg><span data-i="nav_home"></span></button>
+        <button class="nav" data-page="store"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 8.4a3.2 3.2 0 0 1 6.4 0"/><path d="M5.2 8.4 4.5 17.9 Q4.35 20.4 6.85 20.4 L17.15 20.4 Q19.65 20.4 19.5 17.9 L18.8 8.4 Z"/></svg><span data-i="nav_store"></span></button>
+        
+        <button class="nav" data-page="settings"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 5.6h17.2"/><path d="M3.4 12h17.2"/><path d="M3.4 18.4h17.2"/><circle cx="7.6" cy="5.6" r="2.5" fill="currentColor" stroke="none"/><circle cx="16.4" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="11.6" cy="18.4" r="2.5" fill="currentColor" stroke="none"/></svg><span data-i="nav_settings"></span></button>
+        <button class="nav" data-page="about"><svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.3v5.55"/><circle cx="12" cy="7.65" r="1.75" fill="currentColor" stroke="none"/></svg><span data-i="nav_about"></span><i class="dot" id="aboutDot" hidden></i></button>
       </nav>
       <main class="main">
         <h1 id="pTitle"></h1>
         <p id="pDesc"></p>
-        <div class="grid" id="pGrid">
-          <div class="card soon" style="grid-column:1/-1;max-width:640px;padding:28px"><span id="soonI" style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:2px solid var(--accent);color:var(--light)"></span><div style="margin:14px 0 10px"><span class="pill ok" data-i="soon_b"></span></div><h3 id="soonT" style="font-size:1.3em"></h3><p id="soonD" style="margin:0 0 18px"></p><button class="btn" id="soonGo" data-i="soon_go"></button></div>
-          
-          
+        <div id="pStore" hidden>
+          <div class="bar"><input id="stQ" class="stq" type="search" autocomplete="off"><button class="btn ghost" id="stRef" data-i="st_ref"></button></div>
+          <p class="err" id="stMsg" role="status"></p>
+          <div class="grid" id="stGrid"></div>
         </div>
         <div id="pHome">
           <div class="bar"><button class="btn" id="hImp" data-i="imp"></button><input type="file" id="hFile" accept=".turbotv,.turbopack,application/json" hidden><span class="pill" id="hOn"></span><button class="pill" id="hUpdBtn" hidden></button></div>
@@ -243,18 +235,6 @@ body.calm .step.on{animation:none}
           <div class="card" style="max-width:560px;margin-bottom:18px"><h3 id="uVer"></h3><p id="uStat" role="status" style="margin:0 0 12px"></p><h3 id="uNotesH" data-i="u_notes" hidden></h3><pre id="uNotes"></pre><div class="rowb" style="margin:0"><button class="btn" id="uCheck" data-i="u_check"></button><button class="btn" id="uGet" data-i="u_get" hidden></button></div></div>
           <div class="sgroup"><h3 data-i="g_upd"></h3><div class="grp" data-g="upd"></div></div>
           <div class="card" style="max-width:560px"><p data-i="u_cred" style="margin:0 0 12px"></p><button class="btn ghost" id="uRepo" data-i="u_repo"></button></div>
-        </div>
-        <div id="pProfile" hidden>
-          <div class="pitem pcard"><span class="av big" id="avBig" aria-hidden="true"></span><div><h3 id="pName"></h3><span class="pmeta" id="pMeta"></span></div></div>
-          <p class="pitem pnote" id="pNote" data-i="p_note"></p>
-          <div class="pitem pedit">
-            <div class="rowb"><button class="btn" id="avUp" data-i="p_change"></button><button class="btn ghost" id="avRm" data-i="p_remove"></button><input type="file" id="avFile" accept="image/*" hidden></div>
-            <label class="fld"><span data-i="p_first"></span><input id="pFirst" type="text" maxlength="40" autocomplete="given-name"></label>
-            <label class="fld"><span data-i="p_last"></span><input id="pLast" type="text" maxlength="40" autocomplete="family-name"></label>
-            <p class="err" id="pMsg" role="status"></p>
-            <button class="btn" id="pSave" data-i="p_save"></button>
-          </div>
-          <div class="pitem rowb" style="margin-top:22px"><button class="btn" id="pAuthBtn" data-i="p_signin"></button><button class="btn ghost" id="pOut" data-i="p_out"></button></div>
         </div>
         <div id="pSettings" hidden>
           <div class="sgroup"><h3 data-i="g_lang"></h3><div class="grp" data-g="lang"></div></div>
@@ -272,7 +252,7 @@ body.calm .step.on{animation:none}
 <script>
 (function(){
 var T={
-ru:{w_title:"Добро пожаловать",w_text:"Настроим всё за минуту. Нажмите «Start», чтобы начать.",
+ru:{verified:"Проверенный поставщик",w_title:"Добро пожаловать",w_text:"Настроим всё за минуту. Нажмите «Start», чтобы начать.",
 st_lang:"Язык",st_lang_d:"Выберите язык интерфейса. Его можно изменить позже в настройках.",
 st_acc:"Акцентный цвет",st_acc_d:"Этим цветом подсвечиваются выбранные элементы и фон.",
 st_size:"Размер текста",st_size_d:"Выберите размер, который удобно читать.",
@@ -283,19 +263,19 @@ on:"Включено",off:"Выключено",
 a_purple:"Фиолетовый",a_blue:"Синий",a_orange:"Оранжевый",a_red:"Красный",a_green:"Зелёный",
 s1:"Обычный",s2:"Крупный",s3:"Очень крупный",
 back:"Назад",next:"Далее",open:"Открыть",
-nav_home:"Главная",nav_projects:"Магазин",nav_files:"Загрузки",nav_settings:"Настройки",
+nav_home:"Главная",nav_projects:"Магазин",nav_settings:"Настройки",
 home_d:"Ваши каналы в одном спокойном месте.",settings_d:"Все параметры можно менять в любой момент.",
 sec:"Раздел",empty:"Пустое место для контента",
 sum_lang:"Язык",sum_acc:"Цвет",sum_size:"Текст",sum_bg:"Плывущий фон",sum_motion:"Переходы",
-st_acct:"Аккаунт",st_acct_d:"Войдите или создайте аккаунт, чтобы сохранять настройки и менять профиль. Или продолжите как гость.",
-m_up:"Регистрация",m_in:"Вход",with_g:"Продолжить через Google",with_a:"Продолжить через Apple",with_m:"Продолжить через Microsoft",
-or:"или",f_email:"Электронная почта",f_user:"Имя пользователя",f_pass:"Пароль",show:"Показать",hide:"Скрыть",
-do_up:"Создать аккаунт",do_in:"Войти",skip:"Продолжить как гость",
-e_email:"Введите корректный адрес почты, например name@example.com.",
-e_user:"Имя пользователя: от 3 до 20 символов, только буквы, цифры, точка и подчёркивание.",
-e_pass:"Пароль должен содержать не менее 10 символов.",
-sum_acct:"Аккаунт",guest:"Гость",nav_profile:"Профиль",prof_d:"Настройте, как вы отображаетесь в приложении.",p_via:"Вход через",p_via_email:"Вход по почте",p_notin:"Вход не выполнен",p_note:"Гости не могут менять имя и фото. Войдите или создайте аккаунт, чтобы открыть эту возможность.",p_signin:"Войти или создать аккаунт",p_out:"Выйти",p_change:"Сменить фото",p_remove:"Удалить фото",p_first:"Имя",p_last:"Фамилия",p_save:"Сохранить",p_saved:"Сохранено.",e_name:"Введите имя.",reset:"Сбросить данные и показать приветствие",reset_c:"Нажмите ещё раз для подтверждения",imp:"Импортировать канал",on_l:"Онлайн",off_l:"Офлайн",empty_t:"Каналов пока нет",empty_d:"Импортируйте файл .turbotv, чтобы добавить первый канал.",ex:"Попробовать пример канала",prev_t:"Добавить этот канал?",add:"Добавить",cancel:"Отмена",rm:"Удалить канал",l_prov:"Поставщик",l_chan:"Канал",l_src:"Трансляция",l_lic:"Лицензия",l_sig:"Подпись",unv:"Не проверена",e_pack:"Паки (.turbopack) в этой версии пока не поддерживаются.",e_size:"Файл больше 64 КиБ.",e_json:"Файл не является корректным JSON.",e_bad:"Это не корректный файл .turbotv",v_off:"Вы офлайн. Прямым эфирам нужен интернет.",v_err:"Не удалось загрузить трансляцию. Возможно, она не работает, заблокирована в вашем регионе или ограничена поставщиком. В онлайн-просмотре внешние соединения заблокированы всегда.",c_play:"Играть",c_pause:"Пауза",c_live:"В эфир",c_fs:"На весь экран",c_seek:"Перемотка",c_vol:"Громкость",c_lag:"Отставание",c_win:"окно перемотки",c_none:"Для этого потока перемотка недоступна",nav_about:"О программе",about_d:"Версия, обновления и сведения о проекте.",g_upd:"Проверять обновления при запуске",u_ver:"Версия",u_idle:"Нажмите кнопку, чтобы проверить обновления.",u_chk:"Проверяю…",u_none:"У вас последняя версия.",u_new:"Доступна версия {v}.",u_unav:"Сведения об обновлениях пока недоступны. Возможно, релизы ещё закрыты.",u_err:"Не удалось проверить обновления. Попробуйте позже.",u_off:"Вы офлайн.",u_check:"Проверить обновления",u_get:"Скачать обновление",u_notes:"Что нового",u_repo:"Репозиторий",u_cred:"Создано на Tauri и hls.js. Исходный код доступен по лицензии PolyForm Noncommercial 1.0.0.",u_pill:"Доступно обновление",u_install:"Установить обновление",u_inst:"Загрузка и установка… {p}%",u_done:"Обновление установлено. Приложение перезапускается.",soon_b:"Скоро",soon_go:"На главную",store_s:"Каналы от доверенных поставщиков.",store_t:"Магазин скоро появится",store_d:"Здесь появятся каналы от популярных и доверенных поставщиков. А пока добавляйте каналы файлами .turbotv на главной странице.",dl_s:"Смотрите сохранённые передачи без интернета.",dl_t:"Загрузки скоро появятся",dl_d:"Вы сможете сохранять передачи ваших каналов и смотреть их без интернета. Пока этот раздел недоступен.",a_conf:"Мы отправили ссылку для подтверждения на {e}. Откройте её и войдите.",e_cred:"Неверная почта или пароль.",e_unconf:"Сначала подтвердите почту: откройте ссылку из письма.",e_net:"Не удалось связаться с сервером. Проверьте соединение.",e_rate:"Слишком много попыток. Подождите несколько минут.",e_srv:"Что-то пошло не так. Попробуйте позже.",e_weak:"Пароль слишком слабый. Нужно не менее 10 символов.",sync_ing:"синхронизация…",sync_ok:"синхронизировано",sync_off:"офлайн, синхронизация позже",sync_err:"ошибка синхронизации"},
-en:{w_title:"Welcome",w_text:"Let’s set things up in a minute. Press “Start” to begin.",
+
+
+or:"или",
+
+
+
+
+reset:"Сбросить данные и показать приветствие",reset_c:"Нажмите ещё раз для подтверждения",imp:"Импортировать канал",on_l:"Онлайн",off_l:"Офлайн",empty_t:"Каналов пока нет",empty_d:"Импортируйте файл .turbotv, чтобы добавить первый канал.",ex:"Попробовать пример канала",prev_t:"Добавить этот канал?",add:"Добавить",cancel:"Отмена",rm:"Удалить канал",l_prov:"Поставщик",l_chan:"Канал",l_src:"Трансляция",l_lic:"Лицензия",l_sig:"Подпись",unv:"Не проверена",e_pack:"Паки (.turbopack) в этой версии пока не поддерживаются.",e_size:"Файл больше 64 КиБ.",e_json:"Файл не является корректным JSON.",e_bad:"Это не корректный файл .turbotv",v_off:"Вы офлайн. Прямым эфирам нужен интернет.",v_err:"Не удалось загрузить трансляцию. Возможно, она не работает, заблокирована в вашем регионе или ограничена поставщиком. В онлайн-просмотре внешние соединения заблокированы всегда.",c_play:"Играть",c_pause:"Пауза",c_live:"В эфир",c_fs:"На весь экран",c_seek:"Перемотка",c_vol:"Громкость",c_lag:"Отставание",c_win:"окно перемотки",c_none:"Для этого потока перемотка недоступна",nav_about:"О программе",about_d:"Версия, обновления и сведения о проекте.",g_upd:"Проверять обновления при запуске",u_ver:"Версия",u_idle:"Нажмите кнопку, чтобы проверить обновления.",u_chk:"Проверяю…",u_none:"У вас последняя версия.",u_new:"Доступна версия {v}.",u_unav:"Сведения об обновлениях пока недоступны. Возможно, релизы ещё закрыты.",u_err:"Не удалось проверить обновления. Попробуйте позже.",u_off:"Вы офлайн.",u_check:"Проверить обновления",u_get:"Скачать обновление",u_notes:"Что нового",u_repo:"Репозиторий",u_cred:"Создано на Tauri и hls.js. Исходный код доступен по лицензии PolyForm Noncommercial 1.0.0.",u_pill:"Доступно обновление",u_install:"Установить обновление",u_inst:"Загрузка и установка… {p}%",u_done:"Обновление установлено. Приложение перезапускается.",store_s:"Каналы от доверенных поставщиков.",sync_ing:"синхронизация…",sync_ok:"синхронизировано",sync_off:"офлайн, синхронизация позже",sync_err:"ошибка синхронизации",nav_store:"Магазин",st_ph:"Поиск каналов",st_ref:"Обновить",st_load:"Загрузка…",st_off:"Для магазина нужен интернет.",st_off_c:"Нет интернета. Показан последний сохранённый список.",st_err:"Не удалось загрузить магазин. Попробуйте позже.",st_err_c:"Не удалось обновить магазин. Показан последний сохранённый список.",st_empty:"В магазине пока нет каналов.",st_none:"Ничего не найдено.",st_add:"Добавить",st_added:"Добавлено",k_official:"Официальный",k_community:"Сообщества",sig_official:"Из магазина, подтверждённый поставщик",sig_community:"Из магазина, поставщик сообщества (не подтверждён)",},
+en:{verified:"Verified provider",w_title:"Welcome",w_text:"Let’s set things up in a minute. Press “Start” to begin.",
 st_lang:"Language",st_lang_d:"Choose the interface language. You can change it later in Settings.",
 st_acc:"Accent color",st_acc_d:"This color highlights selected items and the background.",
 st_size:"Text size",st_size_d:"Choose a size that is comfortable to read.",
@@ -306,18 +286,18 @@ on:"On",off:"Off",
 a_purple:"Purple",a_blue:"Blue",a_orange:"Orange",a_red:"Red",a_green:"Green",
 s1:"Regular",s2:"Large",s3:"Extra large",
 back:"Back",next:"Next",open:"Open",
-nav_home:"Home",nav_projects:"Store",nav_files:"Downloads",nav_settings:"Settings",
+nav_home:"Home",nav_projects:"Store",nav_settings:"Settings",
 home_d:"Your channels, in one calm place.",settings_d:"You can change any option at any time.",
 sec:"Section",empty:"Empty space for content",
 sum_lang:"Language",sum_acc:"Color",sum_size:"Text",sum_bg:"Drifting background",sum_motion:"Transitions",
-st_acct:"Account",st_acct_d:"Sign in or create an account to keep your settings and customize your profile. Or continue as a guest.",
-m_up:"Sign up",m_in:"Sign in",with_g:"Continue with Google",with_a:"Continue with Apple",with_m:"Continue with Microsoft",
-or:"or",f_email:"Email",f_user:"Username",f_pass:"Password",show:"Show",hide:"Hide",
-do_up:"Create account",do_in:"Sign in",skip:"Continue as a guest",
-e_email:"Enter a valid email address, for example name@example.com.",
-e_user:"Username: 3 to 20 characters, letters, numbers, dots and underscores only.",
-e_pass:"Password must be at least 10 characters.",
-sum_acct:"Account",guest:"Guest",nav_profile:"Profile",prof_d:"Manage how you appear in the app.",p_via:"Signed in with",p_via_email:"Signed in with email",p_notin:"Not signed in",p_note:"Guests can’t change their name or photo. Sign in or create an account to unlock this.",p_signin:"Sign in or create an account",p_out:"Sign out",p_change:"Change photo",p_remove:"Remove photo",p_first:"First name",p_last:"Last name",p_save:"Save",p_saved:"Saved.",e_name:"Enter your first name.",reset:"Reset data and show welcome screen",reset_c:"Press again to confirm",imp:"Import channel",on_l:"Online",off_l:"Offline",empty_t:"No channels yet",empty_d:"Import a .turbotv file to add your first channel.",ex:"Try the example channel",prev_t:"Add this channel?",add:"Add",cancel:"Cancel",rm:"Remove channel",l_prov:"Provider",l_chan:"Channel",l_src:"Stream",l_lic:"License",l_sig:"Signature",unv:"Unverified",e_pack:"Packs (.turbopack) are not supported in this preview yet.",e_size:"The file is larger than 64 KiB.",e_json:"The file is not valid JSON.",e_bad:"Not a valid .turbotv file",v_off:"You are offline. Live channels need internet.",v_err:"The stream could not be loaded. It may be offline, blocked in your region or restricted by the provider. In the online preview, outside connections are always blocked.",c_play:"Play",c_pause:"Pause",c_live:"Live",c_fs:"Full screen",c_seek:"Rewind",c_vol:"Volume",c_lag:"Behind live",c_win:"rewind window",c_none:"Rewind is not available for this stream",nav_about:"About",about_d:"Version, updates and credits.",g_upd:"Check for updates on startup",u_ver:"Version",u_idle:"Press the button to check for updates.",u_chk:"Checking…",u_none:"You have the latest version.",u_new:"Version {v} is available.",u_unav:"Update information is not available yet. The releases may still be private.",u_err:"Could not check for updates. Try again later.",u_off:"You are offline.",u_check:"Check for updates",u_get:"Download update",u_notes:"What’s new",u_repo:"Repository",u_cred:"Built with Tauri and hls.js. Source code is available under the PolyForm Noncommercial License 1.0.0.",u_pill:"Update available",u_install:"Install update",u_inst:"Downloading and installing… {p}%",u_done:"Update installed. The app is restarting.",soon_b:"Coming soon",soon_go:"Go to Home",store_s:"Channels from trusted providers.",store_t:"The store is coming soon",store_d:"Here you will find channels from popular and trusted providers. Until then, add channels with .turbotv files on the Home page.",dl_s:"Watch your saved programs without internet.",dl_t:"Downloads are coming soon",dl_d:"You will be able to save programs from your channels and watch them without internet. This section is not available yet.",a_conf:"We sent a confirmation link to {e}. Open it, then sign in.",e_cred:"Wrong email or password.",e_unconf:"Confirm your email first: open the link we sent you.",e_net:"Could not reach the server. Check your connection.",e_rate:"Too many attempts. Please wait a few minutes.",e_srv:"Something went wrong. Try again later.",e_weak:"The password is too weak. Use at least 10 characters.",sync_ing:"syncing…",sync_ok:"synced",sync_off:"offline, will sync later",sync_err:"sync failed"}
+
+
+or:"or",
+
+
+
+
+reset:"Reset data and show welcome screen",reset_c:"Press again to confirm",imp:"Import channel",on_l:"Online",off_l:"Offline",empty_t:"No channels yet",empty_d:"Import a .turbotv file to add your first channel.",ex:"Try the example channel",prev_t:"Add this channel?",add:"Add",cancel:"Cancel",rm:"Remove channel",l_prov:"Provider",l_chan:"Channel",l_src:"Stream",l_lic:"License",l_sig:"Signature",unv:"Unverified",e_pack:"Packs (.turbopack) are not supported in this preview yet.",e_size:"The file is larger than 64 KiB.",e_json:"The file is not valid JSON.",e_bad:"Not a valid .turbotv file",v_off:"You are offline. Live channels need internet.",v_err:"The stream could not be loaded. It may be offline, blocked in your region or restricted by the provider. In the online preview, outside connections are always blocked.",c_play:"Play",c_pause:"Pause",c_live:"Live",c_fs:"Full screen",c_seek:"Rewind",c_vol:"Volume",c_lag:"Behind live",c_win:"rewind window",c_none:"Rewind is not available for this stream",nav_about:"About",about_d:"Version, updates and credits.",g_upd:"Check for updates on startup",u_ver:"Version",u_idle:"Press the button to check for updates.",u_chk:"Checking…",u_none:"You have the latest version.",u_new:"Version {v} is available.",u_unav:"Update information is not available yet. The releases may still be private.",u_err:"Could not check for updates. Try again later.",u_off:"You are offline.",u_check:"Check for updates",u_get:"Download update",u_notes:"What’s new",u_repo:"Repository",u_cred:"Built with Tauri and hls.js. Source code is available under the PolyForm Noncommercial License 1.0.0.",u_pill:"Update available",u_install:"Install update",u_inst:"Downloading and installing… {p}%",u_done:"Update installed. The app is restarting.",store_s:"Channels from trusted providers.",sync_ing:"syncing…",sync_ok:"synced",sync_off:"offline, will sync later",sync_err:"sync failed",nav_store:"Store",st_ph:"Search channels",st_ref:"Refresh",st_load:"Loading…",st_off:"The Store needs an internet connection.",st_off_c:"No internet. Showing the last saved list.",st_err:"Could not load the Store. Try again later.",st_err_c:"Could not refresh the Store. Showing the last saved list.",st_empty:"No channels in the Store yet.",st_none:"Nothing found.",st_add:"Add",st_added:"Added",k_official:"Official",k_community:"Community",sig_official:"Store listing, verified provider",sig_community:"Store listing, community provider (not verified)",}
 };
 var ACC={
 purple:{a:"#8b5cf6",r:"139,92,246",l:"#c4b0ff",d:"#3b1b8f"},
@@ -333,7 +313,7 @@ upd:{label:"g_upd",o:[["on","on"],["off","off"]]},
 bg:{label:"g_bg",o:[["on","on"],["off","off"]]},
 motion:{label:"g_motion",o:[["on","on"],["off","off"]]}};
 var P={upd:"on",lang:"en",accent:"purple",size:"18px",bg:"on",motion:"on"};
-var page="home",cur=0,errKey="",msgKey="",mode="up",back2home=false,done=false,KEY="appshell:v1",U={signed:false,first:"",last:"",avatar:"",via:""};
+var page="home",cur=0,msgKey="",done=false,KEY="appshell:v1";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var stage=$("#stage"),views={welcome:$("#welcome"),setup:$("#setup"),home:$("#home")};
 var steps=$$(".step"),bars=$$(".progress b"),next=$("#next"),back=$("#back");
@@ -367,18 +347,15 @@ function applyPrefs(){
 function renderText(){
   $$("[data-i]").forEach(function(e){e.textContent=t(e.getAttribute("data-i"))});
   next.textContent=cur===steps.length-1?t("open"):t("next");
-  $("#err").textContent=errKey?t(errKey):"";$("#authOk").textContent=okEm?t("a_conf").replace("{e}",okEm):"";
-  renderProfile();
   renderHome();
   renderAbout();
-  renderSoon();
+  stRender();
   $("#pTitle").textContent=t("nav_"+page);
-  $("#pDesc").textContent=page==="settings"?t("settings_d"):page==="profile"?t("prof_d"):page==="about"?t("about_d"):page==="projects"?t("store_s"):page==="files"?t("dl_s"):t("home_d");
-  $("#pGrid").hidden=page!=="projects"&&page!=="files";$("#pHome").hidden=page!=="home";$("#pAbout").hidden=page!=="about";$("#pSettings").hidden=page!=="settings";$("#pProfile").hidden=page!=="profile";$("#pReset").hidden=page!=="settings";
+  $("#pDesc").textContent=page==="settings"?t("settings_d"):page==="about"?t("about_d"):page==="store"?t("store_s"):t("home_d");
+  $("#pStore").hidden=page!=="store";$("#pHome").hidden=page!=="home";$("#pAbout").hidden=page!=="about";$("#pSettings").hidden=page!=="settings";$("#pReset").hidden=page!=="settings";
   var sz={"16px":"s1","18px":"s2","22px":"s3"}[P.size];
   $("#summary").innerHTML=
-   "<div>"+t("sum_acct")+": <b>"+esc(dispName())+"</b></div>"+
-   "<div>"+t("sum_lang")+": <b>"+(P.lang==="ru"?"Русский":"English")+"</b></div>"+
+      "<div>"+t("sum_lang")+": <b>"+(P.lang==="ru"?"Русский":"English")+"</b></div>"+
    "<div>"+t("sum_acc")+": <b>"+t("a_"+P.accent)+"</b></div>"+
    "<div>"+t("sum_size")+": <b>"+t(sz)+"</b></div>"+
    "<div>"+t("sum_bg")+": <b>"+t(P.bg)+"</b></div>"+
@@ -387,7 +364,7 @@ function renderText(){
 function renderSteps(){
   steps.forEach(function(s,i){s.classList.toggle("on",i===cur)});
   bars.forEach(function(b,i){b.classList.toggle("done",i<=cur)});
-  back.style.visibility=cur===0?"hidden":"visible";next.style.visibility=cur===0?"hidden":"visible";
+  back.style.visibility=cur===0?"hidden":"visible";next.style.visibility="visible";
 }
 function refresh(){applyPrefs();renderText();buildGroups();renderSteps();placeInd()}
 
@@ -412,83 +389,30 @@ $$(".nav").forEach(function(n){n.addEventListener("click",function(){
   n.setAttribute("aria-current","page");renderText();
 })});
 function placeInd(){var b=$('.nav[aria-current="page"]'),i=$("#ind");if(b&&i){i.style.height=b.offsetHeight+"px";i.style.transform="translateY("+b.offsetTop+"px)"}}
-function contentEls(){return [$("#pTitle"),$("#pDesc")].concat(page==="settings"?$$("#pSettings .sgroup"):page==="profile"?$$("#pProfile .pitem"):page==="home"?$$("#pHome .card"):page==="about"?$$("#pAbout .card"):$$("#pGrid .card"))}
+function contentEls(){return [$("#pTitle"),$("#pDesc")].concat(page==="settings"?$$("#pSettings .sgroup"):page==="home"?$$("#pHome .card"):page==="about"?$$("#pAbout .card"):$$("#pStore .card"))}
 function dropIn(l){l.forEach(function(e,i){e.classList.remove("drop");void e.offsetWidth;e.style.animationDelay=(i*70)+"ms";e.classList.add("drop")})}
 $$(".nav").forEach(function(n){n.addEventListener("click",function(){
   n.classList.remove("press");void n.offsetWidth;n.classList.add("press");
-  if(page==="profile")syncProfile();placeInd();dropIn(contentEls());
+  if(page==="store")stEnter();placeInd();dropIn(contentEls());
 })});
 window.addEventListener("resize",placeInd);
-function goStep(n){cur=n;refresh();var f=$('.step.on [aria-checked="true"]');if(f)f.focus()}
-function setMode(m){mode=m;$("#mUp").setAttribute("aria-pressed",m==="up");$("#mIn").setAttribute("aria-pressed",m==="in");$("#fUserWrap").hidden=m==="in";$("#doAuth").setAttribute("data-i",m==="up"?"do_up":"do_in");$("#fPass").setAttribute("autocomplete",m==="up"?"new-password":"current-password");errKey="";renderText()}
-$("#mUp").addEventListener("click",function(){setMode("up")});
-$("#mIn").addEventListener("click",function(){setMode("in")});
-$("#pwT").addEventListener("click",function(){var f=$("#fPass"),s=f.type==="password";f.type=s?"text":"password";this.setAttribute("data-i",s?"hide":"show");renderText()});
-$$(".sbtn").forEach(function(b){b.addEventListener("click",function(){var p=b.getAttribute("data-prov"),d=DEMO[p];signIn(d.first,d.last,p)})});
-$("#skip").addEventListener("click",function(){U={signed:false,first:"",last:"",avatar:"",via:""};errKey="";if(back2home){back2home=false;gotoPage("profile");show("home")}else goStep(1)});
-function fail(k,id){errKey=k;renderText();$(id).focus()}
-$("#doAuth").addEventListener("click",function(){
-  var em=$("#fEmail").value.trim(),us=$("#fUser").value.trim(),pw=$("#fPass").value;
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return fail("e_email","#fEmail");
-  if(mode==="up"&&!/^[A-Za-z0-9_.]{3,20}$/.test(us))return fail("e_user","#fUser");
-  if(pw.length<10)return fail("e_pass","#fPass");
-  var btn=$("#doAuth");btn.disabled=true;errKey="";okEm="";
-  var run=mode==="up"?signUp(em,pw,us).then(function(){$("#fPass").value="";setMode("in");okEm=em;renderText()}):signInPw(em,pw).then(function(j){setSess(j);$("#fPass").value="";U={signed:true,first:"",last:"",avatar:"",via:"email",email:S.email};return fullSync().then(afterAuth)});
-  run.catch(function(e){fail(typeof e==="string"?e:"e_net","#fEmail")}).then(function(){btn.disabled=false});
-});
-$$("#fEmail,#fUser,#fPass").forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")$("#doAuth").click()})});
-/* Demo profiles. Replace with the real OAuth profile (given_name / family_name) once the backend is connected. */
-var DEMO={Google:{first:"Alex",last:"Morgan"},Apple:{first:"Alex",last:"Morgan"},Microsoft:{first:"Alex",last:"Morgan"}};
-var PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>';
-function dispName(){return U.signed?((U.first+" "+U.last).trim()||t("guest")):t("guest")}
-function paintAv(el){var img=U.signed&&U.avatar;el.style.backgroundImage=img?'url("'+U.avatar+'")':"";el.classList.toggle("img",!!img);el.classList.toggle("guest",!U.signed);if(img)el.textContent="";else if(U.signed)el.textContent=(U.first||"?").charAt(0).toUpperCase();else el.innerHTML=PERSON}
-function renderProfile(){
-  var n=dispName();
-  paintAv($("#avS"));paintAv($("#avBig"));
-  $("#nameS").textContent=n;
-  $("#profBtn").setAttribute("aria-label",t("nav_profile")+": "+n);
-  $("#pName").textContent=n;
-  $("#pMeta").textContent=(U.signed?(U.via==="email"?t("p_via_email"):t("p_via")+" "+U.via):t("p_notin"))+(S&&syncSt?" · "+t("sync_"+syncSt):"");
-  $("#pNote").hidden=U.signed;$("#pAuthBtn").hidden=U.signed;$("#pOut").hidden=!U.signed;
-  ["#pFirst","#pLast","#pSave","#avUp"].forEach(function(s){$(s).disabled=!U.signed});
-  $("#avRm").disabled=!(U.signed&&U.avatar);
-  var m=$("#pMsg");m.textContent=msgKey?t(msgKey):"";m.className=msgKey==="e_name"?"err":"err ok";save();
-}
-function syncProfile(){$("#pFirst").value=U.signed?U.first:"";$("#pLast").value=U.signed?U.last:"";msgKey="";renderProfile()}
-function gotoPage(p){page=p;$$(".nav").forEach(function(x){if(x.getAttribute("data-page")===p)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});renderText();syncProfile();placeInd()}
-function afterAuth(){if(back2home){back2home=false;gotoPage("profile");show("home")}else goStep(1)}
-function signIn(first,last,via){U={signed:true,first:first,last:last,avatar:"",via:via};errKey="";afterAuth()}
-$("#pAuthBtn").addEventListener("click",function(){back2home=true;cur=0;refresh();show("setup")});
-$("#pOut").addEventListener("click",function(){
-  if(S)sbFetch("/auth/v1/logout",{method:"POST"},S.at).catch(function(){});
-  S=null;saveSess();CH=[];DEL=[];saveDel();saveCh();playing=null;U=guestU();syncSt="";syncProfile();renderHome()});
-$("#avUp").addEventListener("click",function(){if(U.signed)$("#avFile").click()});
-$("#avRm").addEventListener("click",function(){if(U.signed){U.avatar="";renderProfile()}});
-$("#avFile").addEventListener("change",function(){
-  var inp=this,f=inp.files&&inp.files[0];if(!f||!U.signed)return;
-  var r=new FileReader();
-  r.onload=function(){var im=new Image();
-    im.onload=function(){var s=256,c=document.createElement("canvas"),m=Math.min(im.width,im.height);c.width=c.height=s;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);U.avatar=c.toDataURL("image/jpeg",.85);renderProfile()};
-    im.src=r.result};
-  r.readAsDataURL(f);inp.value="";
-});
-$("#pSave").addEventListener("click",function(){
-  if(!U.signed)return;
-  var f=$("#pFirst").value.trim(),l=$("#pLast").value.trim();
-  if(!f){msgKey="e_name";renderProfile();$("#pFirst").focus();return}
-  U.first=f;U.last=l;msgKey="p_saved";U.dirty=true;renderProfile();schedSync();
-});
+function badgeEl(){
+  var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 64 64");svg.setAttribute("class","vbadge");svg.setAttribute("role","img");svg.setAttribute("aria-label",t("verified"));
+  var r=document.createElementNS(ns,"rect");r.setAttribute("x","4");r.setAttribute("y","4");r.setAttribute("width","56");r.setAttribute("height","56");r.setAttribute("rx","18");r.setAttribute("fill","#8b5cf6");
+  var p=document.createElementNS(ns,"path");p.setAttribute("d","M19 33 L28.5 42.5 L45 25");p.setAttribute("fill","none");p.setAttribute("stroke","#ffffff");p.setAttribute("stroke-width","8");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");
+  svg.appendChild(r);svg.appendChild(p);return svg}
+function gotoPage(p){page=p;$$(".nav").forEach(function(x){if(x.getAttribute("data-page")===p)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});renderText();placeInd()}
 /* Saved in this browser only. The password is never stored. */
-function save(){try{localStorage.setItem(KEY,JSON.stringify({P:P,U:U,done:done}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({P:P,done:done}))}catch(e){}}
 function load(){try{
   var d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;
-  var p=d.P||{},u=d.U||{};
+  var p=d.P||{};
   if(T[p.lang])P.lang=p.lang;
   if(ACC[p.accent])P.accent=p.accent;
   if(["16px","18px","22px"].indexOf(p.size)>-1)P.size=p.size;
   if(p.bg==="on"||p.bg==="off")P.bg=p.bg;if(p.upd==="on"||p.upd==="off")P.upd=p.upd;
   if(p.motion==="on"||p.motion==="off")P.motion=p.motion;
-  if(u.signed===true)U={signed:true,first:String(u.first||"").slice(0,40),last:String(u.last||"").slice(0,40),avatar:/^data:image\//.test(u.avatar||"")?u.avatar:"",via:String(u.via||"email").slice(0,20),dirty:u.dirty===true};
   done=d.done===true;
 }catch(e){}}
 /* Channels (.turbotv v0, see docs/turbotv-format.md) */
@@ -532,7 +456,7 @@ function host(u){try{return new URL(u).host}catch(e){return u}}
 function saveCh(){try{localStorage.setItem(CKEY,JSON.stringify(CH))}catch(e){}}
 function loadCh(){try{CH=(JSON.parse(localStorage.getItem(CKEY)||"[]")||[]).filter(function(d){return !check(d)})}catch(e){CH=[]}}
 function say(k,x){mk=k;mx=x||"";renderHome()}
-function offer(txt){var d;try{d=JSON.parse(txt)}catch(e){return say("e_json")}var e=check(d);if(e)return say("e_bad",e);pend=d;mk="";renderHome();$("#hAdd").focus()}
+function offer(txt){pendSrc=null;var d;try{d=JSON.parse(txt)}catch(e){return say("e_json")}var e=check(d);if(e)return say("e_bad",e);pend=d;mk="";renderHome();$("#hAdd").focus()}
 function stop(){if(hls){hls.destroy();hls=null}var v=$("#vid");v.pause();v.removeAttribute("src");v.load()}
 function start(c){
   var v=$("#vid"),st=$("#vStat"),u=c.source.url;stop();st.textContent="";
@@ -552,7 +476,7 @@ function renderHome(){
   if(page!=="home"){var v=$("#vid");if(v&&!v.paused)v.pause()}
   var pv=$("#hPrev");pv.hidden=!pend;
   if(pend){var b=$("#hPrevBody"),c=pend.channel;b.innerHTML="";
-    [["l_prov",pend.provider.name+" ("+host(pend.provider.website)+")"],["l_chan",c.name+", "+c.country+", "+c.languages.join(" ")+", "+c.category],["l_src","HLS, "+host(pend.source.url)],["l_lic",pend.license.holder+", "+pend.license.regions.join(" ")],["l_sig",t("unv")]].forEach(function(r){b.appendChild(el("div","",t(r[0])+": "+r[1]))})}
+    [["l_prov",pend.provider.name+" ("+host(pend.provider.website)+")"],["l_chan",c.name+", "+c.country+", "+c.languages.join(" ")+", "+c.category],["l_src","HLS, "+host(pend.source.url)],["l_lic",pend.license.holder+", "+pend.license.regions.join(" ")],["l_sig",pendSrc?t("sig_"+pendSrc):t("unv")]].forEach(function(r){var dv=el("div","",t(r[0])+": "+r[1]);if(r[0]==="l_prov"&&pendSrc==="official")dv.appendChild(badgeEl());b.appendChild(dv)})}
   var g=$("#hGrid");g.innerHTML="";
   CH.forEach(function(d){
     var b=el("button","card chc"),w=el("span","chn");
@@ -571,17 +495,17 @@ $("#hFile").addEventListener("change",function(){
   var r=new FileReader();r.onload=function(){offer(r.result)};r.readAsText(f);
 });
 $("#hEx").addEventListener("click",function(){offer(JSON.stringify(EX))});
-$("#hCancel").addEventListener("click",function(){pend=null;renderHome()});
+$("#hCancel").addEventListener("click",function(){pend=null;pendSrc=null;renderHome()});
 $("#hAdd").addEventListener("click",function(){
-  if(!pend)return;pend["x-at"]=Date.now();if(S){DEL=DEL.filter(function(k){return k!==key(pend)});saveDel()}
+  if(!pend)return;
   var i=-1;CH.forEach(function(d,n){if(key(d)===key(pend))i=n});
   if(i<0)CH.push(pend);else if(Date.parse(pend.updated)>=Date.parse(CH[i].updated))CH[i]=pend;
-  pend=null;saveCh();renderHome();schedSync();
+  pend=null;pendSrc=null;saveCh();renderHome();
 });
 $("#pBack").addEventListener("click",function(){stop();playing=null;renderHome()});
-$("#pRm").addEventListener("click",function(){if(S){DEL.push(playing);saveDel()}CH=CH.filter(function(d){return key(d)!==playing});stop();playing=null;saveCh();renderHome();schedSync()});
+$("#pRm").addEventListener("click",function(){CH=CH.filter(function(d){return key(d)!==playing});stop();playing=null;saveCh();renderHome()});
 /* Updates: reads the latest GitHub release and compares versions. APP_VERSION is set from src-tauri/tauri.conf.json during the build. */
-var APP_VERSION="0.1.0",UPD_REPO="SeniorWilcox/turbo",upd={s:"idle",v:"",notes:"",url:""};
+var APP_VERSION="0.1.0",UPD_REPO="NEXUS-Labs-Global/turbo",upd={s:"idle",v:"",notes:"",url:""};
 function vp(s){return String(s).replace(/^v/i,"").split("-")[0].split(".").map(function(x){return parseInt(x,10)||0})}
 function newer(a,b){var x=vp(a),y=vp(b);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return p>q}return false}
 function openExt(u){if(!/^https:\/\/github\.com\//.test(u))return;var o=window.__TAURI__&&window.__TAURI__.opener;if(o&&o.openUrl)o.openUrl(u);else window.open(u,"_blank","noopener")}
@@ -613,54 +537,38 @@ $("#uCheck").addEventListener("click",checkUpd);
 $("#uGet").addEventListener("click",installUpd);
 $("#uRepo").addEventListener("click",function(){openExt("https://github.com/"+UPD_REPO)});
 $("#hUpdBtn").addEventListener("click",function(){gotoPage("about")});
-function renderSoon(){
-  var st=page==="projects";
-  $("#soonT").textContent=t(st?"store_t":"dl_t");$("#soonD").textContent=t(st?"store_d":"dl_d");
-  $("#soonI").innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(st?'M5 8h14l-1.2 12H6.2L5 8zM9 11V7a3 3 0 0 1 6 0v4':'M12 3v12m0 0-5-5m5 5 5-5M4 20h16')+'"/></svg>'}
-$("#soonGo").addEventListener("click",function(){gotoPage("home")});
-/* Accounts (Supabase): email and password. The session is kept on this device; the profile name and the channels are synced. */
-var SB_URL="https://jhjtkwtpvdeoufqwzylf.supabase.co",SB_KEY="sb_publishable_PUK8ZWoG9mnokreYz07ezg_cJt_ueAo",SKEY=KEY+":sess",S=null,DEL=[],okEm="",syncSt="",syncing=false,syncT=0;
-function guestU(){return{signed:false,first:"",last:"",avatar:"",via:""}}
-function loadSess(){try{S=JSON.parse(localStorage.getItem(SKEY)||"null")}catch(e){S=null}}
-function saveSess(){try{if(S)localStorage.setItem(SKEY,JSON.stringify(S));else localStorage.removeItem(SKEY)}catch(e){}}
-function saveDel(){try{localStorage.setItem(KEY+":del",JSON.stringify(DEL))}catch(e){}}
-function sbFetch(path,opt,tok){opt=opt||{};var h=opt.headers||{};h.apikey=SB_KEY;h.Authorization="Bearer "+(tok||SB_KEY);if(opt.body&&!h["Content-Type"])h["Content-Type"]="application/json";opt.headers=h;return fetch(SB_URL+path,opt)}
-function setSess(j){var m=j.user.user_metadata||{};S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,email:j.user.email,name:String(m.username||"")};saveSess()}
-function getTok(){
-  if(!S)return Promise.reject(401);
-  if(S.exp-Date.now()>60000)return Promise.resolve(S.at);
-  return sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:S.rt})}).then(function(r){if(!r.ok)throw 401;return r.json()}).then(function(j){j.user=j.user||{id:S.uid,email:S.email,user_metadata:{username:S.name}};setSess(j);return S.at})}
-function api(path,opt){return getTok().then(function(tk){return sbFetch("/rest/v1"+path,opt,tk)}).then(function(r){if(r.status===401)throw 401;if(!r.ok)throw r.status;return r.status===204?null:r.json().catch(function(){return null})})}
-function authErr(r,j){var m=String((j&&(j.msg||j.message||j.error_description))||"").toLowerCase();if(r.status===429)return"e_rate";if(m.indexOf("not confirmed")>-1)return"e_unconf";if(m.indexOf("invalid login")>-1)return"e_cred";if(m.indexOf("password")>-1)return"e_weak";return"e_srv"}
-function authCall(path,body){return sbFetch(path,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw authErr(r,j);return j})})}
-function signUp(em,pw,us){return authCall("/auth/v1/signup",{email:em,password:pw,data:{username:us}})}
-function signInPw(em,pw){return authCall("/auth/v1/token?grant_type=password",{email:em,password:pw})}
-function strip(d){var c=JSON.parse(JSON.stringify(d));delete c["x-logo"];delete c["x-at"];return c}
-function schedSync(){clearTimeout(syncT);syncT=setTimeout(fullSync,1500)}
-function fullSync(){
-  if(!S||syncing||!navigator.onLine)return Promise.resolve();
-  syncing=true;syncSt="ing";renderProfile();
-  var dn0=S.email.split("@")[0].slice(0,40),patch=function(n){return api("/profiles?id=eq."+S.uid,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({display_name:n})}).then(function(){return n})};
-  return api("/profiles?id=eq."+S.uid+"&select=display_name").then(function(p){
-    var dn=(p&&p[0]&&p[0].display_name)||"";
-    if(U.dirty){U.dirty=false;return patch((U.first+" "+U.last).trim())}
-    if(S.name&&dn===dn0)return patch(S.name);
-    return dn})
-  .then(function(dn){var i=dn.indexOf(" ");U.first=i<0?dn:dn.slice(0,i);U.last=i<0?"":dn.slice(i+1)})
-  .then(function(){return api("/channels?select=channel_key,data,deleted,updated_at")})
-  .then(function(rows){
-    var srv={},keep=[],push=[];(rows||[]).forEach(function(r){srv[r.channel_key]=r});
-    DEL.forEach(function(k){push.push({user_id:S.uid,channel_key:k,data:{},deleted:true});delete srv[k]});
-    CH.forEach(function(d){var k=key(d);if(DEL.indexOf(k)>-1)return;var r=srv[k],at=d["x-at"]||0;delete srv[k];
-      if(!r||at>Date.parse(r.updated_at)){push.push({user_id:S.uid,channel_key:k,data:strip(d),deleted:false});keep.push(d)}
-      else if(!r.deleted&&!check(r.data)){var n=r.data;n["x-at"]=Date.parse(r.updated_at);n["x-logo"]=d["x-logo"];keep.push(n)}});
-    Object.keys(srv).forEach(function(k){var r=srv[k];if(!r.deleted&&!check(r.data)){r.data["x-at"]=Date.parse(r.updated_at);keep.push(r.data)}});
-    CH=keep;DEL=[];saveDel();saveCh();
-    return push.length?api("/channels?on_conflict=user_id,channel_key",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(push)}):null})
-  .then(function(){syncSt="ok"})
-  .catch(function(e){syncSt=navigator.onLine?"err":"off";if(e===401){S=null;saveSess();U=guestU()}})
-  .then(function(){syncing=false;save();renderHome();renderProfile()})}
-window.addEventListener("online",function(){if(S)schedSync()});
+/* Store: reads the public catalog of approved channels. No account and no personal data are sent. */
+var SB_URL="https://jhjtkwtpvdeoufqwzylf.supabase.co",SB_KEY="sb_publishable_PUK8ZWoG9mnokreYz07ezg_cJt_ueAo",STK=KEY+":store",ST={rows:[],s:"idle",t:0},pendSrc=null;
+function stCached(){try{var a=JSON.parse(localStorage.getItem(STK)||"[]");if(Array.isArray(a))return a.filter(function(r){return r&&r.data&&!check(r.data)})}catch(e){}return[]}
+ST.rows=stCached();
+function stLoad(){
+  if(!navigator.onLine){ST.s="off";stRender();return}
+  ST.s="load";stRender();
+  fetch(SB_URL+"/rest/v1/catalog?select=channel_key,data,provider_name,provider_kind,approved_at&order=approved_at.desc&limit=200",{headers:{apikey:SB_KEY}})
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(rows){ST.rows=(Array.isArray(rows)?rows:[]).filter(function(r){return r&&r.data&&!check(r.data)});ST.s="ok";try{localStorage.setItem(STK,JSON.stringify(ST.rows))}catch(e){}})
+  .catch(function(){ST.s="err"}).then(stRender)}
+function stEnter(){if(!ST.t||Date.now()-ST.t>120000){ST.t=Date.now();stLoad()}else stRender()}
+function stRender(){
+  var q=$("#stQ").value.trim().toLowerCase(),m=$("#stMsg"),g=$("#stGrid"),have={};
+  $("#stQ").placeholder=t("st_ph");$("#stQ").setAttribute("aria-label",t("st_ph"));
+  CH.forEach(function(d){have[key(d)]=1});g.innerHTML="";
+  var list=ST.rows.filter(function(r){var c=r.data.channel;return !q||(c.name+" "+r.provider_name+" "+c.country+" "+c.category+" "+c.languages.join(" ")).toLowerCase().indexOf(q)>-1});
+  var has=ST.rows.length>0,msg={load:"st_load",off:has?"st_off_c":"st_off",err:has?"st_err_c":"st_err"}[ST.s]||"";
+  if(!msg&&ST.s==="ok"&&!has)msg="st_empty";else if(!msg&&q&&!list.length)msg="st_none";
+  m.textContent=msg?t(msg):"";m.className=(ST.s==="err"||ST.s==="off")?"err":"err ok";
+  list.forEach(function(r){
+    var d=r.data,c=d.channel,k=key(d),card=el("div","card stc"),l=el("div","stl"),w=el("span","chn"),kind=r.provider_kind==="official"?"official":"community";
+    l.appendChild(el("span","chl",c.name.charAt(0).toUpperCase()));
+    w.appendChild(el("b","",c.name));
+    w.appendChild(el("span","",c.country+" \u00b7 "+c.languages.join(" ")+" \u00b7 "+c.category));
+    var pv=el("span","prov",String(r.provider_name||"")+" \u00b7 "+t("k_"+kind));if(kind==="official")pv.appendChild(badgeEl());w.appendChild(pv);
+    l.appendChild(w);card.appendChild(l);
+    var b=el("button","btn",t(have[k]?"st_added":"st_add"));b.disabled=!!have[k];
+    b.onclick=function(){offer(JSON.stringify(d));pendSrc=kind;gotoPage("home")};
+    card.appendChild(b);g.appendChild(card)})}
+$("#stQ").addEventListener("input",stRender);
+$("#stRef").addEventListener("click",function(){ST.t=Date.now();stLoad()});
 var drag=false;
 function rng(){var s=$("#vid").seekable;if(!s||!s.length)return null;var a=s.start(0),b=s.end(s.length-1);return{a:a,b:b,w:b-a}}
 function ctl(){
@@ -684,19 +592,17 @@ $("#reset").addEventListener("click",function(){
   var b=this;
   if(!b.getAttribute("data-c")){b.setAttribute("data-c","1");b.setAttribute("data-i","reset_c");renderText();rt=setTimeout(function(){b.removeAttribute("data-c");b.setAttribute("data-i","reset");renderText()},4000);return}
   clearTimeout(rt);b.removeAttribute("data-c");b.setAttribute("data-i","reset");
-  try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+":ch")}catch(e){}CH=[];playing=null;pend=null;
+  try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+":ch");localStorage.removeItem(KEY+":sess");localStorage.removeItem(KEY+":del")}catch(e){}CH=[];playing=null;pend=null;
   P={upd:"on",lang:"en",accent:"purple",size:"18px",bg:"on",motion:"on"};
-  U={signed:false,first:"",last:"",avatar:"",via:""};done=false;cur=0;errKey="";msgKey="";back2home=false;
-  ["#fEmail","#fUser","#fPass"].forEach(function(s){$(s).value=""});
-  setMode("up");gotoPage("home");refresh();show("welcome");
+  done=false;cur=0;msgKey="";
+  gotoPage("home");refresh();show("welcome");
 });
 load();
-loadSess();try{DEL=JSON.parse(localStorage.getItem(KEY+":del")||"[]")}catch(e){DEL=[]}if(!S&&U.signed)U=guestU();if(S)U.email=S.email;
+try{localStorage.removeItem(KEY+":sess");localStorage.removeItem(KEY+":del")}catch(e){}
 if(done){Object.keys(views).forEach(function(k){views[k].classList.toggle("on",k==="home")});stage.setAttribute("data-v","home")}
 refresh();
 if(done){placeInd();setTimeout(function(){dropIn($$(".nav").concat(contentEls()))},200)}else $("#start").focus({preventScroll:true});
 if(P.upd==="on")setTimeout(checkUpd,3000);
-if(S)setTimeout(fullSync,1500);setInterval(function(){if(S)fullSync()},300000);
 })();
 </script>
 </body>
